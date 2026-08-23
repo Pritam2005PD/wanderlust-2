@@ -1,0 +1,1185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Wanderlust Preview</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --glass: rgba(180,180,180,.55);
+      --dark: rgba(25,25,25,.94);
+      --green: rgba(82,137,125,.92);
+      --mint: #b7ded4;
+      --white: #fff;
+    }
+
+    * { box-sizing: border-box; scrollbar-width: none; }
+    *::-webkit-scrollbar { display: none; }
+
+    html, body { margin: 0; min-width: 0; }
+    body { overflow: hidden; font-family: Poppins,sans-serif; background: #c9c9c9; }
+    button, input { font: inherit; }
+    button { border: 0; cursor: pointer; }
+
+    .app {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      min-height: 600px;
+      overflow: hidden;
+      background: #c9c9c9;
+      user-select: none;
+    }
+
+    /* Background */
+    .background { position: absolute; inset: 0; display: flex; }
+    .background > div { position: relative; flex: 1; overflow: hidden; }
+    .background img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: .55;
+      filter: blur(2px);
+      transform: scale(1.015);
+    }
+
+    /* Brand + navigation */
+    .brand {
+      position: absolute;
+      top: 26px;
+      left: 24px;
+      z-index: 20;
+      font: 600 20px "Playfair Display",serif;
+      letter-spacing: .18em;
+    }
+
+    .nav {
+      position: absolute;
+      top: 14px;
+      right: 20px;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      height: 60px;
+      padding: 4px;
+      background: rgba(0,0,0,.42);
+      border-radius: 58px;
+    }
+
+    .nav > button,
+    .booking-wrap > button {
+      height: 52px;
+      padding: 0 20px;
+      color: #bababa;
+      background: transparent;
+      border-radius: 40px;
+      transition: .25s;
+    }
+
+    .nav button.active { color: #000; background: rgba(255,255,255,.4); }
+
+    .booking-wrap { position: relative; height: 52px; }
+    .booking-wrap > button { display: flex; align-items: center; gap: 7px; }
+    .booking-arrow { transition: transform .25s; }
+
+    .booking-wrap:hover .booking-arrow,
+    .booking-wrap:focus-within .booking-arrow { transform: rotate(180deg); }
+
+    .booking-menu {
+      position: absolute;
+      top: 58px;
+      left: 50%;
+      display: flex;
+      flex-direction: column;
+      min-width: 190px;
+      padding: 8px;
+      visibility: hidden;
+      opacity: 0;
+      background: rgba(30,30,30,.94);
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 16px;
+      box-shadow: 0 12px 28px rgba(0,0,0,.28);
+      transform: translate(-50%,-6px);
+      transition: .2s ease;
+    }
+
+    .booking-wrap:hover .booking-menu,
+    .booking-wrap:focus-within .booking-menu {
+      visibility: visible;
+      opacity: 1;
+      transform: translate(-50%,0);
+    }
+
+    .booking-menu button {
+      width: 100%;
+      padding: 11px 12px;
+      color: #eee;
+      font-size: 13px;
+      text-align: left;
+      background: transparent;
+      border-radius: 10px;
+    }
+
+    .booking-menu button:hover {
+      color: #111;
+      background: rgba(255,255,255,.72);
+    }
+
+    .profile {
+      display: grid;
+      place-items: center;
+      width: 52px;
+      height: 52px;
+      margin-left: 8px;
+      color: #111;
+      border: 1px solid rgba(255,255,255,.28);
+      border-radius: 50%;
+      background: rgba(180,180,180,.6);
+    }
+
+    .profile svg { width: 31px; height: 31px; }
+
+    /* Search */
+    .search {
+      position: absolute;
+      top: 44%;
+      left: 50%;
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      width: min(760px,54vw);
+      height: clamp(54px,6.9vh,62px);
+      padding: 0 4px 0 16px;
+      background: var(--glass);
+      border-radius: 999px;
+      backdrop-filter: blur(12px);
+      transform: translateX(-50%);
+      transition: .4s;
+    }
+
+    .search:focus-within { box-shadow: 0 0 0 2px rgba(255,255,255,.5); }
+    .plus { margin: 0 12px 0 4px; color: rgba(0,0,0,.6); font-size: 32px; font-weight: 300; }
+    .search input { flex: 1; min-width: 0; color: #000; background: none; border: 0; outline: 0; }
+    .search input::placeholder { color: rgba(0,0,0,.4); }
+
+    .search-action {
+      display: grid;
+      flex-shrink: 0;
+      width: 48px;
+      height: 48px;
+      margin-left: 8px;
+      place-items: center;
+      background: #989898;
+      border-radius: 50%;
+    }
+
+    .search-action svg { width: 28px; height: 28px; }
+
+    /* Explore + destination panel */
+    .explore {
+      position: absolute;
+      bottom: clamp(140px,18%,180px);
+      left: 50%;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      color: var(--white);
+      background: none;
+      text-shadow: 0 2px 5px rgba(0,0,0,.5);
+      transform: translateX(-50%);
+      transition: opacity .3s ease;
+    }
+
+    .explore strong { font-size: 36px; letter-spacing: .2em; }
+    .explore span { font-size: 32px; line-height: 1; transform: rotate(90deg); }
+
+    .overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      background: rgba(0,0,0,.08);
+    }
+
+    .panel {
+      position: absolute;
+      bottom: -100%;
+      left: 50%;
+      z-index: 10;
+      width: min(1200px,84vw);
+      height: 80vh;
+      padding: 40px 24px 24px;
+      overflow-y: auto;
+      background: var(--green);
+      border-radius: 40px 40px 0 0;
+      box-shadow: 0 -8px 28px 8px rgba(0,0,0,.25);
+      transform: translateX(-50%);
+      transition: bottom .7s ease-in-out;
+    }
+
+    .panel.open { bottom: 0; }
+
+    .handle {
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      width: 48px;
+      height: 6px;
+      background: rgba(255,255,255,.3);
+      border-radius: 99px;
+      transform: translateX(-50%);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      gap: 16px;
+    }
+
+    .card {
+      position: relative;
+      aspect-ratio: 4/5;
+      overflow: hidden;
+      background: #a99;
+      border-radius: 20px;
+    }
+
+    .card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .5s;
+    }
+
+    .card:hover img { transform: scale(1.05); }
+    .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(0,0,0,.55) 100%); }
+
+    /* Notice */
+    .notice {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      z-index: 30;
+      width: min(540px,88%);
+      max-height: 82vh;
+      padding: 30px 34px;
+      overflow-y: auto;
+      color: var(--white);
+      text-align: center;
+      background: rgba(25,25,25,.94);
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 22px;
+      box-shadow: 0 16px 50px rgba(0,0,0,.35);
+      transform: translate(-50%,-50%);
+      animation: noticeIn .3s ease;
+    }
+
+    @keyframes noticeIn {
+      from { opacity: 0; transform: translate(-50%,-46%); }
+      to   { opacity: 1; transform: translate(-50%,-50%); }
+    }
+
+    .notice h2 { margin: 0 0 12px; font: 34px/1 "Bebas Neue",sans-serif; }
+    .notice p { margin: 8px 0; color: rgba(255,255,255,.82); font-size: 15px; line-height: 1.6; }
+    .notice a { color: var(--mint); }
+
+    .notice-close {
+      position: absolute;
+      top: 10px;
+      right: 14px;
+      color: var(--white);
+      font-size: 24px;
+      background: none;
+    }
+
+    /* Contact */
+    .contact-page {
+      position: absolute;
+      inset: 0;
+      z-index: 40;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      background: rgba(20,54,50,.62);
+      backdrop-filter: blur(16px);
+    }
+
+    .contact-page[hidden],
+    .notice[hidden],
+    .overlay[hidden] { display: none; }
+
+    .contact-page::before,
+    .contact-page::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      opacity: .2;
+      filter: blur(2px);
+    }
+
+    .contact-page::before {
+      width: 520px;
+      height: 520px;
+      top: -180px;
+      right: -80px;
+      background: #8fc7ba;
+    }
+
+    .contact-page::after {
+      width: 420px;
+      height: 420px;
+      bottom: -180px;
+      left: -80px;
+      background: #0d2e2b;
+    }
+
+    .contact-content {
+      position: relative;
+      z-index: 1;
+      width: min(470px,80%);
+      padding: 30px 34px;
+      color: var(--white);
+      text-align: center;
+      background: var(--dark);
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 22px;
+      box-shadow: 0 16px 50px rgba(0,0,0,.35);
+    }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      color: rgba(255,255,255,.55);
+      font-size: 12px;
+      letter-spacing: .25em;
+    }
+
+    .contact-content h1 {
+      margin: 0 0 18px;
+      font: 38px/1 "Bebas Neue",sans-serif;
+    }
+
+    .intro-copy {
+      margin: 0 0 16px;
+      color: rgba(255,255,255,.72);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .contact-details { display: flex; flex-direction: column; gap: 8px; }
+    .detail-card { padding: 7px 0; }
+    .detail-label {
+      display: block;
+      margin-bottom: 4px;
+      color: rgba(255,255,255,.5);
+      font-size: 10px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    .detail-card p {
+      margin: 0;
+      color: rgba(255,255,255,.86);
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    .contact-content a { color: var(--mint); }
+
+    .back-home {
+      margin-top: 20px;
+      padding: 11px 22px;
+      color: #111;
+      font-weight: 700;
+      background: var(--mint);
+      border-radius: 999px;
+      transition: .2s;
+    }
+
+    .back-home:hover { background: #fff; transform: translateY(-2px); }
+
+    .contact-form { display: flex; flex-direction: column; gap: 10px; margin-top: 22px; text-align: left; }
+    .contact-form input,
+    .contact-form textarea {
+      padding: 10px 14px;
+      color: #fff;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.22);
+      border-radius: 12px;
+      resize: none;
+    }
+    .contact-form input::placeholder,
+    .contact-form textarea::placeholder { color: rgba(255,255,255,.5); }
+    .contact-form button { align-self: flex-start; margin-top: 2px; }
+    .form-status { min-height: 18px; margin: 6px 0 0; font-size: 13px; color: var(--mint); }
+
+    /* AI Planning */
+    .aiplan-page {
+      position: absolute;
+      inset: 0;
+      z-index: 40;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: rgba(20,54,50,.62);
+      backdrop-filter: blur(16px);
+    }
+    .aiplan-page[hidden] { display: none; }
+
+    .aiplan-content {
+      position: relative;
+      width: min(760px,92%);
+      max-height: 90vh;
+      padding: 30px 34px;
+      overflow-y: auto;
+      color: var(--white);
+      background: var(--dark);
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 22px;
+      box-shadow: 0 16px 50px rgba(0,0,0,.35);
+    }
+
+    .aiplan-content h1 { margin: 0 0 4px; font: 34px/1 "Bebas Neue",sans-serif; }
+    .aiplan-content .intro-copy { margin-bottom: 22px; }
+
+    .aiplan-close {
+      position: absolute;
+      top: 14px;
+      right: 18px;
+      color: var(--white);
+      font-size: 24px;
+      background: none;
+    }
+
+    .aiplan-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .aiplan-form .field-full { grid-column: 1 / -1; }
+    .aiplan-form label {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.55);
+    }
+    .aiplan-form input,
+    .aiplan-form select {
+      padding: 11px 14px;
+      color: #fff;
+      font-size: 14px;
+      text-transform: none;
+      letter-spacing: normal;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.22);
+      border-radius: 12px;
+    }
+    .aiplan-form button[type="submit"] {
+      grid-column: 1 / -1;
+      margin-top: 6px;
+      padding: 13px 22px;
+      color: #111;
+      font-weight: 700;
+      background: var(--mint);
+      border-radius: 999px;
+      transition: .2s;
+    }
+    .aiplan-form button[type="submit"]:hover { background: #fff; transform: translateY(-2px); }
+
+    .aiplan-results { margin-top: 26px; display: none; }
+    .aiplan-results.show { display: block; }
+
+    .aiplan-section-label {
+      margin: 20px 0 10px;
+      color: rgba(255,255,255,.5);
+      font-size: 11px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      text-align: left;
+    }
+    .aiplan-section-label:first-child { margin-top: 0; }
+
+    .transport-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .transport-card {
+      padding: 13px 14px;
+      text-align: left;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: 14px;
+      cursor: pointer;
+      transition: background .2s, border-color .2s;
+    }
+    .transport-card:hover { background: rgba(255,255,255,.09); }
+    .transport-card.selected { background: rgba(183,222,212,.14); border-color: var(--mint); }
+    .transport-card input { display: none; }
+    .transport-card .t-mode { font-weight: 700; font-size: 14px; }
+    .transport-card .t-meta { margin-top: 3px; color: rgba(255,255,255,.65); font-size: 12.5px; }
+    .transport-card .t-price { margin-top: 8px; color: var(--mint); font-weight: 700; font-size: 16px; }
+
+    .hotel-card {
+      padding: 13px 14px;
+      text-align: left;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: 14px;
+    }
+    .hotel-card .h-name { font-weight: 700; }
+    .hotel-card .h-meta { margin-top: 3px; color: rgba(255,255,255,.65); font-size: 12.5px; line-height: 1.5; }
+    .hotel-card .h-price { margin-top: 8px; color: var(--mint); font-weight: 700; }
+
+    .itinerary-day {
+      padding: 12px 14px;
+      margin-bottom: 8px;
+      text-align: left;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 12px;
+    }
+    .itinerary-day .d-label { color: var(--mint); font-weight: 700; font-size: 12.5px; letter-spacing: .06em; text-transform: uppercase; }
+    .itinerary-day .d-text { margin-top: 4px; color: rgba(255,255,255,.85); font-size: 14px; line-height: 1.5; }
+
+    .plan-summary {
+      margin-top: 18px;
+      padding: 16px;
+      text-align: left;
+      background: rgba(183,222,212,.1);
+      border: 1px solid rgba(183,222,212,.3);
+      border-radius: 14px;
+    }
+    .plan-summary .s-row { display: flex; justify-content: space-between; font-size: 13.5px; color: rgba(255,255,255,.8); padding: 3px 0; }
+    .plan-summary .s-total { display: flex; justify-content: space-between; margin-top: 8px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,.18); font-weight: 700; font-size: 17px; color: var(--mint); }
+
+    /* Destination detail content inside the notice */
+    .notice-budget { margin: 10px 0; font-family: "Bebas Neue", sans-serif; font-size: 22px; letter-spacing: .04em; color: var(--mint); }
+    .notice ul { margin: 10px 0; padding-left: 18px; text-align: left; }
+    .notice ul li { margin-bottom: 6px; }
+    .package-row {
+      padding: 12px 14px;
+      margin-bottom: 8px;
+      text-align: left;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 12px;
+      transition: background .2s, border-color .2s;
+    }
+    .package-row:hover { background: rgba(255,255,255,.09); border-color: rgba(255,255,255,.22); }
+    .package-row .pname { font-weight: 700; }
+    .package-row .pmeta { color: rgba(255,255,255,.7); font-size: 13px; }
+    .package-row .pprice { margin-top: 4px; color: var(--mint); font-weight: 700; }
+
+    .notice-map {
+      width: 100%;
+      height: 220px;
+      margin-top: 16px;
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 14px;
+      filter: saturate(.85);
+    }
+
+    .notice-section-label {
+      margin: 18px 0 8px;
+      color: rgba(255,255,255,.5);
+      font-size: 11px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      text-align: left;
+    }
+
+    /* Card hover reveal */
+    .card-info { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; padding: 16px; }
+    .card-region {
+      color: rgba(255,255,255,.75);
+      font-size: 11px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .card-name {
+      margin: 2px 0 0;
+      color: var(--white);
+      font: clamp(22px,3.6vw,40px)/1 "Bebas Neue",sans-serif;
+      letter-spacing: .04em;
+    }
+    .card-tagline {
+      max-height: 0;
+      overflow: hidden;
+      color: rgba(255,255,255,.82);
+      font-size: 12.5px;
+      line-height: 1.5;
+      opacity: 0;
+      transition: max-height .3s ease, opacity .25s ease, margin-top .3s ease;
+    }
+    .card:hover .card-tagline { max-height: 60px; opacity: 1; margin-top: 6px; }
+
+    /* Loading skeleton */
+    .skeleton-card {
+      aspect-ratio: 4/5;
+      border-radius: 20px;
+      background: linear-gradient(100deg, rgba(255,255,255,.06) 30%, rgba(255,255,255,.16) 50%, rgba(255,255,255,.06) 70%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s infinite;
+    }
+    @keyframes shimmer {
+      from { background-position: 150% 0; }
+      to   { background-position: -50% 0; }
+    }
+  </style>
+</head>
+
+<body>
+<main class="app">
+
+  <div class="background">
+    <div><img data-image="1552832230-c0197dd311b5" alt="Colosseum Rome"></div>
+    <div><img data-image="1511739001486-6bfe10ce785f" alt="Eiffel Tower Paris"></div>
+    <div><img data-image="1643368214091-6af1a029aee0" alt="Ladakh mountains"></div>
+    <div><img data-image="1616693139578-f1c17deb0d4f" alt="Rajasthan desert"></div>
+  </div>
+
+  <div class="brand">WANDERLUST</div>
+
+  <nav class="nav">
+    <button class="active" data-section="HOME">HOME</button>
+
+    <div class="booking-wrap">
+      <button data-section="BOOKING" aria-haspopup="true">
+        BOOKING <span class="booking-arrow">⌄</span>
+      </button>
+
+      <div class="booking-menu">
+        <button data-book="train">Train Tickets</button>
+        <button data-book="flight">Flight Tickets</button>
+        <button data-book="hotel">Hotel Booking</button>
+      </div>
+    </div>
+
+    <button data-section="PACKAGE">PACKAGE</button>
+    <button data-section="AIPLAN">AI PLANNING</button>
+    <button data-section="CONTACT">CONTACT</button>
+
+    <div class="profile" aria-label="User profile">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="8" r="3.2"/>
+        <path d="M5.5 19.5c.8-3.3 3-5 6.5-5s5.7 1.7 6.5 5"/>
+      </svg>
+    </div>
+  </nav>
+
+  <label class="search">
+    <span class="plus">+</span>
+    <input placeholder="Where do you want to go?" id="search-input">
+    <button class="search-action" aria-label="Search" id="search-btn">
+      <svg viewBox="0 0 40 40" fill="none">
+        <circle cx="17" cy="17" r="10" stroke="black" stroke-width="2.5"
+                fill="rgba(0,0,0,.12)"/>
+        <line x1="24" y1="24" x2="33" y2="33" stroke="black"
+              stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </label>
+
+  <button class="explore" id="explore">
+    <strong>EXPLORE</strong><span>›</span>
+  </button>
+
+  <div class="overlay" id="overlay" hidden></div>
+
+  <section class="panel" id="panel">
+    <button class="handle" id="close" aria-label="Close destinations"></button>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="notice" id="notice" hidden>
+    <button class="notice-close" id="notice-close" aria-label="Close">×</button>
+    <h2 id="notice-title"></h2>
+    <div id="notice-content"></div>
+  </section>
+
+  <section class="contact-page" id="contact-page" hidden>
+    <div class="contact-content">
+      <div>
+        <p class="eyebrow">CONTACT DETAILS</p>
+        <h1>Contact<br>Us</h1>
+        <p class="intro-copy">
+          Have a destination in mind? Start your next journey with us.
+        </p>
+        <button class="back-home" id="back-home">Back to Home</button>
+      </div>
+
+      <div class="contact-details">
+        <div class="detail-card">
+          <span class="detail-label">Visit us</span>
+          <p>Kolkata, West Bengal, India</p>
+        </div>
+        <div class="detail-card">
+          <span class="detail-label">Email us</span>
+          <p><a href="mailto:pritam832005@gmail.com">pritam832005@gmail.com</a></p>
+        </div>
+      </div>
+
+      <form class="contact-form" id="contact-form">
+        <input type="text" name="name" placeholder="Your name" required>
+        <input type="email" name="email" placeholder="Your email" required>
+        <textarea name="message" placeholder="Where are you thinking of going?" rows="3"></textarea>
+        <button type="submit" class="back-home" id="contact-submit">Send enquiry</button>
+        <p class="form-status" id="contact-status"></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="aiplan-page" id="aiplan-page" hidden>
+    <div class="aiplan-content">
+      <button class="aiplan-close" id="aiplan-close" aria-label="Close">×</button>
+      <p class="eyebrow">AI BASED PLANNING</p>
+      <h1>Plan My Trip</h1>
+      <p class="intro-copy">Tell us your trip details and we'll put together travel, hotel and a day-by-day itinerary for you.</p>
+
+      <form class="aiplan-form" id="aiplan-form">
+        <label>From
+          <input type="text" name="origin" id="ai-origin" placeholder="e.g. Siliguri" required>
+        </label>
+        <label>Going to
+          <input type="text" name="destination" id="ai-destination" list="ai-destination-list" placeholder="e.g. Darjeeling" required>
+          <datalist id="ai-destination-list"></datalist>
+        </label>
+
+        <label>Departure date
+          <input type="date" name="startDate" id="ai-start-date" required>
+        </label>
+        <label>Number of days
+          <input type="number" name="days" id="ai-days" min="1" max="30" value="3" required>
+        </label>
+
+        <label>Travellers
+          <input type="number" name="persons" id="ai-persons" min="1" max="20" value="2" required>
+        </label>
+        <label>Budget
+          <select name="budget" id="ai-budget">
+            <option value="budget">Budget (pocket-friendly)</option>
+            <option value="standard" selected>Standard (balanced)</option>
+            <option value="premium">Premium (comfort-first)</option>
+          </select>
+        </label>
+
+        <button type="submit">Generate My Plan</button>
+      </form>
+
+      <div class="aiplan-results" id="aiplan-results"></div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+  const $ = selector => document.querySelector(selector);
+  const $$ = selector => document.querySelectorAll(selector);
+
+  /* Keep long URLs in one place */
+  const LINKS = {
+    train: "https://www.irctc.co.in/nget/train-search",
+    flight: "https://www.skyscanner.net/transport/flights/",
+    hotel: "https://www.makemytrip.com/hotels/"
+  };
+
+  const imageUrl = (id, width = 500, height = 620) =>
+    `https://images.unsplash.com/photo-${id}?w=${width}&h=${height}&fit=crop&auto=format`;
+
+  /* Background images */
+  $$("[data-image]").forEach(img => {
+    img.src = imageUrl(img.dataset.image, 400, 900);
+  });
+
+  /* Destination cards — fetched from the backend instead of hardcoded */
+  const grid = $("#grid");
+  let destinationList = [];
+
+  function renderSkeleton(count = 12) {
+    grid.innerHTML = Array.from({ length: count })
+      .map(() => `<div class="skeleton-card"></div>`)
+      .join("");
+  }
+
+  async function loadDestinations() {
+    renderSkeleton();
+    try {
+      const res = await fetch("/api/destinations");
+      destinationList = await res.json();
+      grid.innerHTML = "";
+      destinationList.forEach(d => {
+        grid.insertAdjacentHTML(
+          "beforeend",
+          `<article class="card" data-id="${d.id}">
+            <img src="${imageUrl(d.image)}" alt="${d.name}">
+            <div class="shade"></div>
+            <div class="card-info">
+              <span class="card-region">${d.region}</span>
+              <p class="card-name">${d.name.toUpperCase()}</p>
+              <span class="card-tagline">${d.tagline}</span>
+            </div>
+          </article>`
+        );
+      });
+      $$(".card").forEach(card => {
+        card.onclick = () => openDestination(card.dataset.id);
+      });
+    } catch (err) {
+      grid.innerHTML = `<p style="color:#fff;grid-column:1/-1;">
+        Couldn't load destinations — is the server running? (${err.message})
+      </p>`;
+    }
+  }
+
+  async function openDestination(id) {
+    try {
+      const res = await fetch(`/api/destinations/${id}`);
+      if (!res.ok) throw new Error("Not found");
+      const d = await res.json();
+      const attractionsHtml = d.attractions.map(a => `<li>${a.name} — ${a.distanceKm} km</li>`).join("");
+      const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent(d.mapQuery || d.name + ", India")}&output=embed`;
+      showNotice(
+        d.name,
+        `<p>${d.tagline}</p>
+         <div class="notice-budget">₹${d.budgetRange.low}–₹${d.budgetRange.high} / day (est.)</div>
+         <p><strong>Best season:</strong> ${d.season}</p>
+         <div class="notice-section-label">Top attractions</div>
+         <ul>${attractionsHtml}</ul>
+         <div class="notice-section-label">Sample package</div>
+         <div class="package-row">
+           <div class="pname">${d.package.name}</div>
+           <div class="pmeta">${d.package.days}D/${d.package.nights}N · ${d.package.includes.join(", ")}</div>
+           <div class="pprice">₹${d.package.price.toLocaleString("en-IN")}</div>
+         </div>
+         <div class="notice-section-label">On the map</div>
+         <iframe class="notice-map" src="${mapSrc}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>`
+      );
+    } catch (err) {
+      showNotice("Error", `<p>Couldn't load this destination (${err.message}).</p>`);
+    }
+  }
+
+  loadDestinations().then(populateDestinationDatalist);
+
+  function populateDestinationDatalist() {
+    const list = $("#ai-destination-list");
+    if (list) list.innerHTML = destinationList.map(d => `<option value="${d.name}">`).join("");
+  }
+
+  /* Search — filters the destination grid and opens it */
+  const searchInput = $("#search-input");
+
+  function runSearch() {
+    const query = searchInput.value.trim().toLowerCase();
+    setOpen(true);
+    const cards = $$(".card");
+    let visibleCount = 0;
+    cards.forEach(card => {
+      const d = destinationList.find(x => x.id === card.dataset.id);
+      const match = !query || (d && (d.name.toLowerCase().includes(query) || d.region.toLowerCase().includes(query)));
+      card.style.display = match ? "" : "none";
+      if (match) visibleCount++;
+    });
+    let emptyMsg = $("#no-results");
+    if (visibleCount === 0) {
+      if (!emptyMsg) {
+        grid.insertAdjacentHTML("beforeend", `<p id="no-results" style="color:#fff;grid-column:1/-1;">
+          No destinations match "${searchInput.value}" — try a region like "Kerala" or "Himalaya".
+        </p>`);
+      }
+    } else if (emptyMsg) {
+      emptyMsg.remove();
+    }
+  }
+
+  searchInput.addEventListener("keydown", e => { if (e.key === "Enter") runSearch(); });
+  $("#search-btn").onclick = (e) => { e.preventDefault(); runSearch(); };
+
+  /* Panel */
+  const panel = $("#panel");
+  const overlay = $("#overlay");
+  const explore = $("#explore");
+
+  function setOpen(open) {
+    panel.classList.toggle("open", open);
+    overlay.hidden = !open;
+    explore.style.opacity = open ? "0" : "1";
+    explore.style.pointerEvents = open ? "none" : "auto";
+  }
+
+  explore.onclick = () => setOpen(true);
+  $("#close").onclick = () => setOpen(false);
+
+  /* Notice */
+  const notice = $("#notice");
+  const noticeTitle = $("#notice-title");
+  const noticeContent = $("#notice-content");
+
+  function showNotice(title, content) {
+    noticeTitle.textContent = title;
+    noticeContent.innerHTML = content;
+    notice.hidden = false;
+    overlay.hidden = false;
+  }
+
+  function closeNotice() {
+    notice.hidden = true;
+    if (!panel.classList.contains("open")) overlay.hidden = true;
+  }
+
+  $("#notice-close").onclick = closeNotice;
+
+  /* Contact */
+  const contactPage = $("#contact-page");
+
+  function openContact() {
+    setOpen(false);
+    closeNotice();
+    contactPage.hidden = false;
+  }
+
+  $("#back-home").onclick = () => {
+    contactPage.hidden = true;
+    $$(".nav .active").forEach(btn => btn.classList.remove("active"));
+    $('[data-section="HOME"]').classList.add("active");
+  };
+
+  /* Navigation */
+  $$(".nav > button, .booking-wrap > button").forEach(button => {
+    button.onclick = () => {
+      $$(".nav .active").forEach(btn => btn.classList.remove("active"));
+      button.classList.add("active");
+
+      const section = button.dataset.section;
+
+      if (section === "PACKAGE") showPackages();
+      if (section === "CONTACT") openContact();
+      if (section === "AIPLAN") openAIPlan();
+    };
+  });
+
+  async function showPackages() {
+    try {
+      const res = await fetch("/api/packages");
+      const packages = await res.json();
+      const rows = packages.map(p => `
+        <div class="package-row">
+          <div class="pname">${p.name} <span class="pmeta">— ${p.destinationName}</span></div>
+          <div class="pmeta">${p.days}D/${p.nights}N · ${p.includes.join(", ")}</div>
+          <div class="pprice">₹${p.price.toLocaleString("en-IN")}</div>
+        </div>`).join("");
+      showNotice("Packages", rows);
+    } catch (err) {
+      showNotice("Packages", `<p>Couldn't load packages (${err.message}).</p>`);
+    }
+  }
+
+  /* Contact form */
+  const contactForm = $("#contact-form");
+  const contactStatus = $("#contact-status");
+
+  contactForm.onsubmit = async (e) => {
+    e.preventDefault();
+    const formData = new FormData(contactForm);
+    const payload = Object.fromEntries(formData.entries());
+    contactStatus.textContent = "Sending...";
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      if (!res.ok) throw new Error("Request failed");
+      contactStatus.textContent = "Thanks — we'll be in touch soon.";
+      contactForm.reset();
+    } catch (err) {
+      contactStatus.textContent = "Something went wrong. Please email us directly.";
+    }
+  };
+
+  /* AI Planning */
+  const aiplanPage = $("#aiplan-page");
+  const aiplanForm = $("#aiplan-form");
+  const aiplanResults = $("#aiplan-results");
+
+  const today = new Date().toISOString().split("T")[0];
+  $("#ai-start-date").min = today;
+  $("#ai-start-date").value = today;
+
+  function openAIPlan() {
+    setOpen(false);
+    closeNotice();
+    aiplanPage.hidden = false;
+  }
+  function closeAIPlan() {
+    aiplanPage.hidden = true;
+  }
+  $("#aiplan-close").onclick = closeAIPlan;
+
+  // Per-person / per-night indicative pricing by budget tier
+  const BUDGET_TIERS = {
+    budget:   { label: "Budget",   trainFare: 450,  busFare: 320,  hotelPerNight: 1200, foodPerDay: 350 },
+    standard: { label: "Standard", trainFare: 900,  busFare: 650,  hotelPerNight: 2800, foodPerDay: 600 },
+    premium:  { label: "Premium",  trainFare: 1800, busFare: 1300, hotelPerNight: 6000, foodPerDay: 1000 },
+  };
+
+  const GENERIC_SPOTS = [
+    "the city centre and main market",
+    "a popular local viewpoint",
+    "a nearby heritage site",
+    "the lakeside/riverside promenade",
+    "a well-known local food street",
+    "a nearby nature or park area",
+  ];
+
+  function findDestination(query) {
+    if (!query) return null;
+    const q = query.trim().toLowerCase();
+    return (
+      destinationList.find(d => d.name.toLowerCase() === q) ||
+      destinationList.find(d => d.name.toLowerCase().includes(q) || d.region.toLowerCase().includes(q)) ||
+      null
+    );
+  }
+
+  function buildItinerary(destName, spots, days, origin) {
+    const list = spots && spots.length ? spots : GENERIC_SPOTS;
+    const plan = [];
+    for (let i = 1; i <= days; i++) {
+      if (days === 1) {
+        plan.push(`Arrive in ${destName} from ${origin}, check in, visit ${list[0]}, and head back the same day.`);
+      } else if (i === 1) {
+        plan.push(`Arrive in ${destName} from ${origin}, check in to your hotel, and spend the evening around ${list[0]}.`);
+      } else if (i === days) {
+        const spot = list[(i - 1) % list.length];
+        plan.push(`Visit ${spot}, wrap up shopping, check out, and begin your return journey to ${origin}.`);
+      } else {
+        const spot = list[(i - 1) % list.length];
+        plan.push(`Full day exploring ${spot}.`);
+      }
+    }
+    return plan;
+  }
+
+  function renderPlanResults(ctx) {
+    const {
+      destName, tierInfo, persons, days, nights, rooms,
+      origin, returnDateLabel, itinerary, trainTotal, busTotal, hotelTotal, foodTotal,
+    } = ctx;
+
+    aiplanResults.innerHTML = `
+      <div class="aiplan-section-label">Travel — choose your mode</div>
+      <div class="transport-options">
+        <label class="transport-card selected" data-mode="train">
+          <input type="radio" name="transportMode" value="train" checked>
+          <div class="t-mode">🚆 Train</div>
+          <div class="t-meta">${persons} traveller(s) · round trip, ${origin} ⇄ ${destName}</div>
+          <div class="t-price">₹${trainTotal.toLocaleString("en-IN")}</div>
+        </label>
+        <label class="transport-card" data-mode="bus">
+          <input type="radio" name="transportMode" value="bus">
+          <div class="t-mode">🚌 Bus</div>
+          <div class="t-meta">${persons} traveller(s) · round trip, ${origin} ⇄ ${destName}</div>
+          <div class="t-price">₹${busTotal.toLocaleString("en-IN")}</div>
+        </label>
+      </div>
+
+      <div class="aiplan-section-label">Stay</div>
+      <div class="hotel-card">
+        <div class="h-name">${tierInfo.label} stay near ${destName}</div>
+        <div class="h-meta">${rooms} room(s) · ${nights} night(s) — local cab/taxi for sightseeing is arranged directly through the hotel.</div>
+        <div class="h-price">₹${hotelTotal.toLocaleString("en-IN")}</div>
+      </div>
+
+      <div class="aiplan-section-label">Day-by-day itinerary</div>
+      ${itinerary.map((text, idx) => `
+        <div class="itinerary-day">
+          <div class="d-label">Day ${idx + 1}</div>
+          <div class="d-text">${text}</div>
+        </div>`).join("")}
+
+      <div class="aiplan-section-label">Return</div>
+      <div class="hotel-card">
+        <div class="h-meta">Return leg from ${destName} to ${origin} on <strong>${returnDateLabel}</strong> — already included in the transport total above (train or bus, whichever you pick).</div>
+      </div>
+
+      <div class="plan-summary">
+        <div class="s-row"><span>Travel (round trip, ${persons} pax)</span><span id="sum-transport">₹${trainTotal.toLocaleString("en-IN")}</span></div>
+        <div class="s-row"><span>Hotel (${rooms} room × ${nights} night)</span><span>₹${hotelTotal.toLocaleString("en-IN")}</span></div>
+        <div class="s-row"><span>Food &amp; local expenses (est.)</span><span>₹${foodTotal.toLocaleString("en-IN")}</span></div>
+        <div class="s-total"><span>Estimated total</span><span id="sum-total">₹${(trainTotal + hotelTotal + foodTotal).toLocaleString("en-IN")}</span></div>
+      </div>
+    `;
+    aiplanResults.classList.add("show");
+
+    const cards = aiplanResults.querySelectorAll(".transport-card");
+    cards.forEach(card => {
+      card.onclick = () => {
+        cards.forEach(c => c.classList.remove("selected"));
+        card.classList.add("selected");
+        card.querySelector("input").checked = true;
+        const transportTotal = card.dataset.mode === "train" ? trainTotal : busTotal;
+        $("#sum-transport").textContent = `₹${transportTotal.toLocaleString("en-IN")}`;
+        $("#sum-total").textContent = `₹${(transportTotal + hotelTotal + foodTotal).toLocaleString("en-IN")}`;
+      };
+    });
+  }
+
+  aiplanForm.onsubmit = (e) => {
+    e.preventDefault();
+
+    const origin = $("#ai-origin").value.trim() || "your city";
+    const destQuery = $("#ai-destination").value.trim();
+    const persons = Math.max(1, parseInt($("#ai-persons").value, 10) || 1);
+    const days = Math.max(1, parseInt($("#ai-days").value, 10) || 1);
+    const tier = $("#ai-budget").value;
+    const startDateVal = $("#ai-start-date").value;
+
+    const tierInfo = BUDGET_TIERS[tier] || BUDGET_TIERS.standard;
+    const matched = findDestination(destQuery);
+    const destName = matched ? matched.name : (destQuery || "your destination");
+    const spots = matched ? matched.attractions : null;
+
+    const rooms = Math.ceil(persons / 2);
+    const nights = Math.max(days - 1, 1);
+
+    const trainTotal = tierInfo.trainFare * persons * 2;
+    const busTotal = tierInfo.busFare * persons * 2;
+    const hotelTotal = tierInfo.hotelPerNight * rooms * nights;
+    const foodTotal = tierInfo.foodPerDay * persons * days;
+
+    let returnDateLabel = "—";
+    if (startDateVal) {
+      const start = new Date(startDateVal);
+      const ret = new Date(start);
+      ret.setDate(ret.getDate() + days);
+      returnDateLabel = ret.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+    }
+
+    const itinerary = buildItinerary(destName, spots, days, origin);
+
+    renderPlanResults({
+      destName, tierInfo, persons, days, nights, rooms, origin,
+      returnDateLabel, itinerary, trainTotal, busTotal, hotelTotal, foodTotal,
+    });
+  };
+
+  /* Booking links */
+  $$(".booking-menu button").forEach(button => {
+    button.onclick = () => window.open(LINKS[button.dataset.book], "_blank");
+  });
+
+  /* Close overlays */
+  overlay.onclick = () => {
+    setOpen(false);
+    closeNotice();
+  };
+</script>
+</body>
+</html>
