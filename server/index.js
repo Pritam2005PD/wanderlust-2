@@ -44,7 +44,7 @@ app.get("/api/packages", (req, res) => {
 })
 
 // POST /api/ai-plan — generate a train/bus + hotel + day-by-day plan
-app.post("/api/ai-plan", (req, res) => {
+app.post("/api/ai-plan", async (req, res) => {
   const { destinationId, origin, people, days, tier } = req.body || {}
 
   if (!destinationId || !origin || !people || !days || !tier) {
@@ -60,8 +60,12 @@ app.post("/api/ai-plan", (req, res) => {
   const daysNum = Math.max(1, parseInt(days, 10) || 1)
   const validTier = ["budget", "mid", "premium"].includes(tier) ? tier : "mid"
 
-  const plan = generatePlan({ destination, origin, people: peopleNum, days: daysNum, tier: validTier })
-  res.json(plan)
+  try {
+    const plan = await generatePlan({ destination, origin, people: peopleNum, days: daysNum, tier: validTier })
+    res.json(plan)
+  } catch (err) {
+    res.status(500).json({ error: "Could not generate a plan", detail: err.message })
+  }
 })
 
 // POST /api/chat — rule-based by default; upgrades to real AI if

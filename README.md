@@ -26,6 +26,18 @@ npm start
 
 With the key set, `/api/chat` automatically calls the Anthropic API and falls back to the rule-based responder if the call fails for any reason.
 
+### Why transport fares aren't live ticket prices
+
+Real-time IRCTC/bus-operator ticket pricing needs a paid partner API, which this project doesn't have. Rather than fake realistic-looking numbers with nothing behind them, `estimateTransport()` in `server/ai.js`:
+
+1. Geocodes the origin city for free via Open-Meteo's geocoding API (no key needed)
+2. Calculates the **real** distance between origin and destination (haversine formula, padded ~15% for actual road/rail routing vs. straight-line)
+3. Multiplies by realistic public per-km rates for AC sleeper bus (~₹2.2/km) and AC 3-tier train (~₹1.6/km + reservation fee)
+
+So the numbers are grounded in real geography and real-world rate ranges — but they're still an estimate, and the UI says so explicitly next to every fare shown. If the origin city can't be geocoded, it falls back to a flagged mid-range distance assumption instead of failing silently.
+
+Hotel prices/ratings are still sample/illustrative data (`server/data.js`); a "Check current real prices" link next to each hotel opens a real Google search for it, since there's no live hotel-pricing API wired in either.
+
 ### Why the advisory isn't live news
 
 We intentionally did **not** wire the advisory badge to a live news/disaster feed. Hardcoding or auto-scraping "is X currently safe" claims risks being flat-out wrong or stale — which is worse than no claim at all for something safety-related. Instead, `status` in `server/data.js` is meant to be updated by whoever runs the site, using official sources (state tourism boards, government travel advisories) before publishing a change. If you want to automate this later, the safest approach is pulling from an official government advisory API/RSS feed (not general news search) and having a human review changes before they go live.

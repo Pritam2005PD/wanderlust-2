@@ -511,6 +511,18 @@
 
     #ai-results { margin-top: 26px; text-align: left; }
 
+    .ai-methodology-note {
+      margin: 6px 0 12px;
+      padding: 8px 10px;
+      color: rgba(255,255,255,.6);
+      font-size: 11.5px;
+      line-height: 1.5;
+      background: rgba(255,255,255,.04);
+      border-left: 2px solid var(--mint);
+      border-radius: 6px;
+    }
+    .ai-methodology-note a { color: var(--mint); text-decoration: underline; }
+
     .transport-options { display: flex; flex-direction: column; gap: 8px; }
     .transport-option {
       display: flex;
@@ -999,8 +1011,8 @@
       if (!res.ok) throw new Error("Not found");
       const d = await res.json();
       const attractionsHtml = d.attractions.map(a => `<li>${a}</li>`).join("");
-      const hotelsHtml = d.hotels.map(h =>
-        `<li><span class="name">${h.name}</span><span class="note">${h.tier} tier</span></li>`
+      const hotelsHtml = [...d.hotels].sort((a, b) => a.pricePerNight - b.pricePerNight).map(h =>
+        `<li><span class="name">${h.name}</span><span class="note">${h.tier} tier · ₹${h.pricePerNight}/night · ${h.rating}★</span></li>`
       ).join("");
       const restaurantsHtml = d.restaurants.map(r =>
         `<li><span class="name">${r.name}</span><span class="note">${r.cuisine} · ~₹${r.avgCost}/meal</span></li>`
@@ -1020,6 +1032,7 @@
          <div class="notice-section-label">Top attractions</div>
          <ul>${attractionsHtml}</ul>
          <div class="notice-section-label">Popular hotels</div>
+         <p class="ai-methodology-note">Sample pricing/ratings for this demo — not live rates. Prices shown are illustrative.</p>
          <ul class="detail-list">${hotelsHtml}</ul>
          <div class="notice-section-label">Restaurants</div>
          <ul class="detail-list">${restaurantsHtml}</ul>
@@ -1208,6 +1221,10 @@
 
     aiResults.innerHTML = `
       <div class="notice-section-label">Choose your transport (round trip, ${p.people} traveller${p.people > 1 ? "s" : ""})</div>
+      <p class="ai-methodology-note">
+        Based on real distance${p.distanceApproximate ? " (origin city not recognized — using a typical fallback distance)" : ` (~${p.distanceKm} km by road)`} and typical AC bus/train per-km rates in India.
+        This is <strong>not live ticket pricing</strong> — always check IRCTC or your bus operator for actual fares before booking.
+      </p>
       <div class="transport-options">
         ${modeCard("train", "Train")}
         ${modeCard("bus", "Bus")}
@@ -1219,6 +1236,10 @@
         <div class="pmeta">${p.hotel.tier} tier · ${p.nights} night${p.nights > 1 ? "s" : ""}</div>
         <div class="pprice">₹${p.hotel.pricePerNight}/night</div>
       </div>
+      <p class="ai-methodology-note">
+        Sample pricing for this demo, not a live hotel rate.
+        <a href="https://www.google.com/search?q=${encodeURIComponent(p.hotel.name + " " + p.destination.name + " price")}" target="_blank" rel="noopener">Check current real prices →</a>
+      </p>
 
       <div class="notice-section-label">Local transport</div>
       <p style="font-size:13px;color:rgba(255,255,255,.75);text-align:left;">${p.cabNote}</p>

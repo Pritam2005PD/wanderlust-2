@@ -1,46 +1,76 @@
 // AI Planner + Chatbot logic.
 //
-// PLANNER: There's no live train/bus fare API wired in here, so fares are
-// generated with a deterministic estimate (seeded by origin+destination so the
-// same inputs always give the same answer) and clearly labeled as ESTIMATES in
-// the UI. Swap `estimateTransport` for a real rail/bus API when you have one.
+// PLANNER: There's no live train/bus TICKET-PRICING API wired in here (that
+// needs a paid IRCTC/bus-operator partner agreement), so fares are computed
+// from REAL geographic distance (free geocoding + haversine formula) times
+// realistic per-km rates for AC bus/train in India. This is a grounded
+// estimate, not a live fetched fare — both the code and the UI say so.
 //
 // CHATBOT: works out of the box with a rule-based assistant that answers from
 // server/data.js (no setup needed). If you set an ANTHROPIC_API_KEY environment
 // variable, it automatically upgrades to real AI answers via the Anthropic API.
 
-const TIER_MULTIPLIER = { budget: 0.7, mid: 1, premium: 1.8 }
+const TIER_MULTIPLIER = { budget: 0.85, mid: 1, premium: 1.5 } // reflects sleeper/AC/1st-class-style upgrades, not literal official tariffs
 
-// Simple deterministic "hash" so the same origin+destination always produces
-// the same estimated fare (instead of being random every time).
-function seededNumber(seed, min, max) {
-  let hash = 0
-  for (let i = 0; i < seed.length; i++) {
-    hash = (hash * 31 + seed.charCodeAt(i)) >>> 0
+// Real-world-ish per-km rates for India (₹/km), general public knowledge of
+// typical AC sleeper bus / AC 3-tier train fares — not pulled from a live fare API.
+const BUS_RATE_PER_KM = 2.2
+const TRAIN_RATE_PER_KM = 1.6
+const TRAIN_RESERVATION_FEE = 60
+const BUS_AVG_SPEED_KMH = 45   // includes stops
+const TRAIN_AVG_SPEED_KMH = 50 // includes stops
+const ROAD_ROUTING_FACTOR = 1.15 // real routes aren't straight lines — pad the straight-line distance a bit
+
+/** Free geocoding (no API key) via Open-Meteo — same provider as the weather widget. */
+async function geocodeCity(name) {
+  try {
+    const res = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(name)}&count=1&language=en&format=json`)
+    if (!res.ok) return null
+    const data = await res.json()
+    const first = data.results && data.results[0]
+    if (!first) return null
+    return { lat: first.latitude, lon: first.longitude, label: `${first.name}${first.admin1 ? ", " + first.admin1 : ""}` }
+  } catch (err) {
+    return null
   }
-  return min + (hash % (max - min))
 }
 
-function estimateTransport(fromLabel, toLabel, seedKey, tier) {
-  const seed = `${fromLabel.toLowerCase().trim()}-${seedKey}`
-  const multiplier = TIER_MULTIPLIER[tier] || 1
+function haversineKm(lat1, lon1, lat2, lon2) {
+  const R = 6371
+  const dLat = (lat2 - lat1) * Math.PI / 180
+  const dLon = (lon2 - lon1) * Math.PI / 180
+  const a = Math.sin(dLat / 2) ** 2 + Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.sin(dLon / 2) ** 2
+  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a))
+}
 
-  const busBase = seededNumber(seed + "-bus", 450, 1400)
-  const trainBase = seededNumber(seed + "-train", 600, 2200)
-  const busDuration = seededNumber(seed + "-busdur", 8, 20)
-  const trainDuration = seededNumber(seed + "-traindur", 6, 16)
+/**
+ * Estimate a one-way trip using REAL distance between the two places
+ * (geocoded + haversine) and realistic per-km rates. Falls back to a flagged
+ * assumption if the origin city can't be geocoded.
+ */
+async function estimateTransport(fromLabel, toLat, toLon, toName, tier) {
+  const multiplier = TIER_MULTIPLIER[tier] || 1
+  const originGeo = await geocodeCity(fromLabel)
+
+  let distanceKm
+  let approximate = false
+  if (originGeo) {
+    distanceKm = Math.round(haversineKm(originGeo.lat, originGeo.lon, toLat, toLon) * ROAD_ROUTING_FACTOR)
+  } else {
+    distanceKm = 600 // reasonable mid-range fallback when the origin city isn't recognized
+    approximate = true
+  }
+
+  const busFare = Math.round(distanceKm * BUS_RATE_PER_KM * multiplier)
+  const trainFare = Math.round(distanceKm * TRAIN_RATE_PER_KM * multiplier + TRAIN_RESERVATION_FEE)
+  const busDuration = Math.max(2, Math.round(distanceKm / BUS_AVG_SPEED_KMH))
+  const trainDuration = Math.max(2, Math.round(distanceKm / TRAIN_AVG_SPEED_KMH))
 
   return {
-    bus: {
-      name: `${fromLabel} → ${toLabel} (AC Sleeper Bus)`,
-      pricePerPerson: Math.round(busBase * multiplier),
-      durationHours: busDuration,
-    },
-    train: {
-      name: `${fromLabel} → ${toLabel} (AC 3-Tier)`,
-      pricePerPerson: Math.round(trainBase * multiplier),
-      durationHours: trainDuration,
-    },
+    distanceKm,
+    approximate,
+    bus: { name: `${fromLabel} → ${toName} (AC Sleeper Bus)`, pricePerPerson: busFare, durationHours: busDuration },
+    train: { name: `${fromLabel} → ${toName} (AC 3-Tier)`, pricePerPerson: trainFare, durationHours: trainDuration },
   }
 }
 
@@ -65,9 +95,15 @@ function buildItinerary(destination, days) {
   return plan
 }
 
-function generatePlan({ destination, origin, people, days, tier }) {
-  const transport = estimateTransport(origin, destination.name, destination.id, tier)
-  const returnTransport = estimateTransport(destination.name, origin, destination.id + "-return", tier)
+async function generatePlan({ destination, origin, people, days, tier }) {
+  const transport = await estimateTransport(origin, destination.lat, destination.lon, destination.name, tier)
+  // Return leg reuses the same real-world distance (same route, reversed) instead of geocoding twice.
+  const returnTransport = {
+    distanceKm: transport.distanceKm,
+    approximate: transport.approximate,
+    bus: { ...transport.bus, name: `${destination.name} → ${origin} (AC Sleeper Bus)` },
+    train: { ...transport.train, name: `${destination.name} → ${origin} (AC 3-Tier)` },
+  }
   const hotel = pickHotel(destination, tier)
   const itinerary = buildItinerary(destination, days)
   const nights = Math.max(days - 1, 1)
@@ -81,6 +117,8 @@ function generatePlan({ destination, origin, people, days, tier }) {
     tier,
     transport,
     returnTransport,
+    distanceKm: transport.distanceKm,
+    distanceApproximate: transport.approximate,
     hotel,
     nights,
     cabNote: `Your hotel can arrange a local cab/taxi for sightseeing — typically around ₹${cabPerDay}/day depending on distance covered. Ask at check-in for their recommended driver.`,
