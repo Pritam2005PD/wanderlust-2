@@ -1,6 +1,12 @@
 // Sample destination data for the Wanderlust backend.
 // Costs are ESTIMATES in INR meant to power the demo — not live pricing.
 // Image ids match the ones already used in the frontend mockup (Unsplash).
+// lat/lon are approximate city-center coordinates, used to fetch live weather
+// from Open-Meteo (a free, no-API-key weather service) on the frontend.
+// `status` is a MANUALLY MAINTAINED travel advisory field — see README for why
+// this isn't auto-fetched from live news (accuracy/safety reasons).
+// Hotel `rating` values are illustrative sample scores (by tier), not scraped
+// from a real review platform — swap in real review data if you have a source.
 
 const destinations = [
   {
@@ -12,7 +18,21 @@ const destinations = [
     tagline: "Alpine lakes, houseboats and the 'Paradise on Earth'.",
     season: "Apr–Oct (snow: Dec–Feb)",
     budgetRange: { low: 2500, high: 9000 },
+    lat: 34.0837,
+    lon: 74.7973,
     attractions: ["Dal Lake houseboat stay", "Gulmarg gondola & skiing", "Pahalgam valley", "Mughal Gardens, Srinagar"],
+    hotels: [
+      { name: "Dal Lake Houseboat Stay", tier: "budget", rating: 4.0, pricePerNight: 1800 },
+      { name: "Srinagar Boutique Guesthouse", tier: "mid", rating: 4.4, pricePerNight: 4200 },
+      { name: "Gulmarg Ski Resort Lodge", tier: "premium", rating: 4.7, pricePerNight: 13000 },
+    ],
+    restaurants: [
+      { name: "Mughal Darbar", cuisine: "Kashmiri (Wazwan)", avgCost: 500 },
+      { name: "Ahdoos Restaurant", cuisine: "Kashmiri / Continental", avgCost: 400 },
+      { name: "Lakeside cafe, Dal Lake", cuisine: "Local snacks & kahwa", avgCost: 200 },
+    ],
+    nearby: ["Gulmarg (52 km)", "Pahalgam (95 km)", "Sonmarg (80 km)"],
+    status: { level: "normal", note: "No active advisories on file. Always check current regional travel advisories before booking." },
     package: { name: "Kashmir Valley Escape", days: 5, nights: 4, price: 22000, includes: ["Houseboat + hotel", "Gulmarg day trip", "Airport transfers", "Breakfast & dinner"] },
   },
   {
@@ -24,7 +44,21 @@ const destinations = [
     tagline: "High-altitude desert, monasteries and Pangong Lake.",
     season: "May–Sep (roads closed in winter)",
     budgetRange: { low: 2200, high: 8000 },
+    lat: 34.1526,
+    lon: 77.5771,
     attractions: ["Pangong Tso Lake", "Nubra Valley & sand dunes", "Khardung La pass", "Thiksey Monastery"],
+    hotels: [
+      { name: "Leh Backpacker Camp", tier: "budget", rating: 4.0, pricePerNight: 1500 },
+      { name: "Old Town Ladakh Homestay", tier: "mid", rating: 4.4, pricePerNight: 4000 },
+      { name: "Pangong Lakeside Luxury Camp", tier: "premium", rating: 4.7, pricePerNight: 15000 },
+    ],
+    restaurants: [
+      { name: "Gesmo Restaurant, Leh", cuisine: "Tibetan / Ladakhi", avgCost: 350 },
+      { name: "Bon Appetit, Leh", cuisine: "Multi-cuisine", avgCost: 450 },
+      { name: "Local dhaba, Nubra Valley", cuisine: "North Indian", avgCost: 200 },
+    ],
+    nearby: ["Nubra Valley (120 km)", "Pangong Lake (160 km)", "Khardung La (40 km)"],
+    status: { level: "normal", note: "Roads are seasonal and close in heavy winter — check current road status before travel." },
     package: { name: "Ladakh Road Trip", days: 6, nights: 5, price: 28000, includes: ["Hotel + camp stays", "Pangong & Nubra trip", "Innova/SUV rental", "Permits"] },
   },
   {
@@ -36,7 +70,21 @@ const destinations = [
     tagline: "Living root bridges, waterfalls and the wettest place on Earth.",
     season: "Oct–May",
     budgetRange: { low: 1500, high: 6500 },
+    lat: 25.5788,
+    lon: 91.8933,
     attractions: ["Living Root Bridges, Nongriat", "Nohkalikai Falls", "Mawsmai Cave", "Mawlynnong village"],
+    hotels: [
+      { name: "Cherrapunji Homestay", tier: "budget", rating: 4.0, pricePerNight: 1200 },
+      { name: "Shillong Boutique Hill Resort", tier: "mid", rating: 4.4, pricePerNight: 3800 },
+      { name: "Sohra Premium Eco-Resort", tier: "premium", rating: 4.7, pricePerNight: 11000 },
+    ],
+    restaurants: [
+      { name: "Trattoria, Shillong", cuisine: "Khasi / continental", avgCost: 400 },
+      { name: "Cafe Shillong", cuisine: "Local / cafe", avgCost: 300 },
+      { name: "City Hut Family Dhaba", cuisine: "North Indian", avgCost: 200 },
+    ],
+    nearby: ["Cherrapunji (55 km)", "Mawlynnong village (90 km)", "Dawki (82 km)"],
+    status: { level: "normal", note: "Heavy monsoon rain Jun–Sep can disrupt travel — check local conditions in that window." },
     package: { name: "Meghalaya Waterfalls & Root Bridges", days: 5, nights: 4, price: 13500, includes: ["Hotel (4 nights)", "Root bridge trek with guide", "Cherrapunji day trip", "All transfers"] },
   },
   {
@@ -48,7 +96,21 @@ const destinations = [
     tagline: "Backwaters, houseboats and tea-covered hills.",
     season: "Sep–Mar",
     budgetRange: { low: 2000, high: 9000 },
+    lat: 9.9312,
+    lon: 76.2673,
     attractions: ["Alleppey backwater houseboat", "Munnar tea gardens", "Fort Kochi", "Periyar Wildlife Sanctuary"],
+    hotels: [
+      { name: "Alleppey Backwater Homestay", tier: "budget", rating: 4.0, pricePerNight: 1600 },
+      { name: "Munnar Tea Estate Resort", tier: "mid", rating: 4.4, pricePerNight: 4500 },
+      { name: "Kochi Heritage Luxury Hotel", tier: "premium", rating: 4.7, pricePerNight: 14000 },
+    ],
+    restaurants: [
+      { name: "Fort Kochi seafood shack", cuisine: "Kerala seafood", avgCost: 450 },
+      { name: "Dhe Puttu, Kochi", cuisine: "Kerala traditional", avgCost: 300 },
+      { name: "Houseboat onboard dining", cuisine: "Kerala thali", avgCost: 500 },
+    ],
+    nearby: ["Munnar (130 km)", "Thekkady / Periyar (190 km)", "Kumarakom (45 km)"],
+    status: { level: "normal", note: "No active advisories on file. Monsoon season (Jun–Aug) brings heavy rain." },
     package: { name: "Kerala Backwaters & Hills", days: 5, nights: 4, price: 18000, includes: ["Houseboat (1 night)", "Munnar hotel (3 nights)", "All transfers", "Breakfast"] },
   },
   {
@@ -60,7 +122,21 @@ const destinations = [
     tagline: "Forts, palaces and the Thar desert.",
     season: "Oct–Mar",
     budgetRange: { low: 1800, high: 12000 },
+    lat: 26.9124,
+    lon: 75.7873,
     attractions: ["Amber Fort, Jaipur", "Mehrangarh Fort, Jodhpur", "Thar Desert camel safari, Jaisalmer", "City Palace, Udaipur"],
+    hotels: [
+      { name: "Jaipur Old City Guesthouse", tier: "budget", rating: 4.0, pricePerNight: 1400 },
+      { name: "Heritage Haveli Hotel, Udaipur", tier: "mid", rating: 4.4, pricePerNight: 5000 },
+      { name: "Royal Palace Heritage Hotel", tier: "premium", rating: 4.7, pricePerNight: 18000 },
+    ],
+    restaurants: [
+      { name: "Chokhi Dhani, Jaipur", cuisine: "Rajasthani thali", avgCost: 500 },
+      { name: "Local dhaba, Jodhpur", cuisine: "North Indian", avgCost: 250 },
+      { name: "Rooftop cafe, Udaipur", cuisine: "Multi-cuisine", avgCost: 450 },
+    ],
+    nearby: ["Jodhpur (335 km from Jaipur)", "Udaipur (395 km from Jaipur)", "Jaisalmer (570 km from Jaipur)"],
+    status: { level: "normal", note: "Peak summer (Apr–Jun) brings extreme heat — plan accordingly." },
     package: { name: "Rajasthan Royal Circuit", days: 6, nights: 5, price: 24000, includes: ["Heritage hotels (5 nights)", "Jaipur–Jodhpur–Udaipur transfers", "Desert safari", "Guided fort tours"] },
   },
   {
@@ -72,7 +148,21 @@ const destinations = [
     tagline: "Beaches, Portuguese heritage and sunset shacks.",
     season: "Nov–Feb",
     budgetRange: { low: 2000, high: 12000 },
+    lat: 15.4909,
+    lon: 73.8278,
     attractions: ["Baga & Calangute Beach", "Basilica of Bom Jesus", "Fort Aguada", "Palolem Beach"],
+    hotels: [
+      { name: "Anjuna Beach Hostel", tier: "budget", rating: 4.0, pricePerNight: 900 },
+      { name: "Calangute Boutique Resort", tier: "mid", rating: 4.4, pricePerNight: 4500 },
+      { name: "Candolim 5-Star Beachfront Resort", tier: "premium", rating: 4.7, pricePerNight: 18000 },
+    ],
+    restaurants: [
+      { name: "Britto's, Baga", cuisine: "Goan / seafood", avgCost: 600 },
+      { name: "Beach shack, Palolem", cuisine: "Seafood / grill", avgCost: 350 },
+      { name: "Vinayak Family Restaurant", cuisine: "Goan thali", avgCost: 200 },
+    ],
+    nearby: ["Palolem Beach (75 km)", "Old Goa churches (10 km)", "Dudhsagar Falls (60 km)"],
+    status: { level: "normal", note: "Monsoon season (Jun–Sep) closes many beach shacks — best visited Nov–Feb." },
     package: { name: "Goa Beach Break", days: 4, nights: 3, price: 12000, includes: ["Resort (3 nights)", "Scooter rental", "Sunset cruise", "Airport transfers"] },
   },
   {
@@ -84,7 +174,21 @@ const destinations = [
     tagline: "Monasteries, glacial lakes and Kanchenjunga views.",
     season: "Mar–Jun, Sep–Dec",
     budgetRange: { low: 1800, high: 8500 },
+    lat: 27.3389,
+    lon: 88.6065,
     attractions: ["Tsomgo (Changu) Lake", "Rumtek Monastery", "MG Marg, Gangtok", "Nathula Pass"],
+    hotels: [
+      { name: "Gangtok Homestay near MG Marg", tier: "budget", rating: 4.0, pricePerNight: 1000 },
+      { name: "Mountain View Hotel, Gangtok", tier: "mid", rating: 4.4, pricePerNight: 4000 },
+      { name: "Gangtok Luxury Hill Resort", tier: "premium", rating: 4.7, pricePerNight: 14000 },
+    ],
+    restaurants: [
+      { name: "Taste of Tibet", cuisine: "Tibetan", avgCost: 250 },
+      { name: "Roll House, Gangtok", cuisine: "Street food / rolls", avgCost: 150 },
+      { name: "The Square, MG Marg", cuisine: "Multi-cuisine", avgCost: 500 },
+    ],
+    nearby: ["Tsomgo Lake (40 km)", "Rumtek Monastery (24 km)", "Nathula Pass (56 km)"],
+    status: { level: "normal", note: "Nathula/Tsomgo access requires permits and is weather/seasonally dependent." },
     package: { name: "Sikkim Explorer", days: 4, nights: 3, price: 11500, includes: ["Hotel (3 nights)", "Tsomgo Lake permit trip", "Monastery tour", "Transfers"] },
   },
   {
@@ -96,7 +200,21 @@ const destinations = [
     tagline: "Coral reefs, white-sand beaches and island-hopping.",
     season: "Oct–May",
     budgetRange: { low: 3000, high: 14000 },
+    lat: 11.6234,
+    lon: 92.7265,
     attractions: ["Radhanagar Beach, Havelock", "Scuba diving, Neil Island", "Cellular Jail, Port Blair", "Limestone caves, Baratang"],
+    hotels: [
+      { name: "Havelock Budget Beach Hut", tier: "budget", rating: 4.0, pricePerNight: 2000 },
+      { name: "Neil Island Boutique Resort", tier: "mid", rating: 4.4, pricePerNight: 5500 },
+      { name: "Radhanagar Luxury Beach Resort", tier: "premium", rating: 4.7, pricePerNight: 20000 },
+    ],
+    restaurants: [
+      { name: "Something Different Cafe, Havelock", cuisine: "Seafood / cafe", avgCost: 500 },
+      { name: "Anju Coco Resort restaurant", cuisine: "Multi-cuisine", avgCost: 400 },
+      { name: "Local dhaba, Port Blair", cuisine: "North & South Indian", avgCost: 250 },
+    ],
+    nearby: ["Neil Island (ferry, ~2 hrs)", "Radhanagar Beach (12 km)", "Cellular Jail, Port Blair"],
+    status: { level: "normal", note: "Ferry schedules are weather-dependent — always confirm before booking onward islands." },
     package: { name: "Andaman Island Hopper", days: 5, nights: 4, price: 26000, includes: ["Resort (4 nights)", "Ferry transfers between islands", "Scuba diving session", "Sightseeing"] },
   },
   {
@@ -108,7 +226,21 @@ const destinations = [
     tagline: "Yoga capital, Himalayan peaks and pilgrim towns.",
     season: "Sep–Jun",
     budgetRange: { low: 1200, high: 7000 },
+    lat: 30.0869,
+    lon: 78.2676,
     attractions: ["Rishikesh river rafting", "Har Ki Pauri, Haridwar", "Valley of Flowers", "Nainital lake"],
+    hotels: [
+      { name: "Rishikesh Riverside Hostel", tier: "budget", rating: 4.0, pricePerNight: 700 },
+      { name: "Yoga Retreat Guesthouse", tier: "mid", rating: 4.4, pricePerNight: 2800 },
+      { name: "Luxury Riverside Resort, Rishikesh", tier: "premium", rating: 4.7, pricePerNight: 11000 },
+    ],
+    restaurants: [
+      { name: "Little Buddha Cafe", cuisine: "Cafe / riverside", avgCost: 350 },
+      { name: "Chotiwala, Rishikesh", cuisine: "North Indian / thali", avgCost: 250 },
+      { name: "Ganga Beach Cafe", cuisine: "Multi-cuisine", avgCost: 300 },
+    ],
+    nearby: ["Haridwar (25 km)", "Nainital (140 km)", "Mussoorie (95 km)"],
+    status: { level: "normal", note: "Monsoon (Jul–Aug) can trigger landslides on hill roads — check conditions before driving." },
     package: { name: "Rishikesh Adventure & Yoga", days: 3, nights: 2, price: 5500, includes: ["Hotel (2 nights)", "Rafting session", "Yoga class", "Ganga Aarti evening"] },
   },
   {
@@ -120,7 +252,21 @@ const destinations = [
     tagline: "Snow passes, river valleys and hill-station cafes.",
     season: "Mar–Jun, Dec–Feb",
     budgetRange: { low: 1700, high: 9000 },
+    lat: 32.2432,
+    lon: 77.1892,
     attractions: ["Solang Valley, Manali", "Hadimba Devi Temple", "Old Manali cafes", "Atal Tunnel & Sissu"],
+    hotels: [
+      { name: "Old Manali Riverside Hostel", tier: "budget", rating: 4.0, pricePerNight: 800 },
+      { name: "Manali Cottage Stay", tier: "mid", rating: 4.4, pricePerNight: 3200 },
+      { name: "Manali Luxury Resort & Spa", tier: "premium", rating: 4.7, pricePerNight: 15000 },
+    ],
+    restaurants: [
+      { name: "Cafe 1947, Old Manali", cuisine: "Continental / riverside", avgCost: 450 },
+      { name: "Johnson's Cafe", cuisine: "Continental / Trout", avgCost: 600 },
+      { name: "Local dhaba, Mall Road", cuisine: "North Indian", avgCost: 180 },
+    ],
+    nearby: ["Solang Valley (14 km)", "Kasol (75 km)", "Atal Tunnel & Sissu (55 km)"],
+    status: { level: "normal", note: "Snowbound Dec–Feb; some upper routes close seasonally." },
     package: { name: "Manali Snow & Valley Package", days: 4, nights: 3, price: 10500, includes: ["Hotel (3 nights)", "Solang Valley activities", "Atal Tunnel day trip", "Transfers"] },
   },
   {
@@ -132,7 +278,21 @@ const destinations = [
     tagline: "The oldest living city, ghats and the Ganga Aarti.",
     season: "Oct–Mar",
     budgetRange: { low: 1200, high: 6000 },
+    lat: 25.3176,
+    lon: 82.9739,
     attractions: ["Dashashwamedh Ghat Aarti", "Sunrise boat ride on the Ganges", "Sarnath Buddhist site", "Kashi Vishwanath Temple"],
+    hotels: [
+      { name: "Ghats-view Budget Guesthouse", tier: "budget", rating: 4.0, pricePerNight: 900 },
+      { name: "Riverside Heritage Hotel", tier: "mid", rating: 4.4, pricePerNight: 3200 },
+      { name: "Luxury Ganga-view Hotel", tier: "premium", rating: 4.7, pricePerNight: 12000 },
+    ],
+    restaurants: [
+      { name: "Kashi Chat Bhandar", cuisine: "Street food / chaat", avgCost: 150 },
+      { name: "Blue Lassi Shop", cuisine: "Lassi / snacks", avgCost: 100 },
+      { name: "Riverside rooftop cafe", cuisine: "Multi-cuisine", avgCost: 350 },
+    ],
+    nearby: ["Sarnath (10 km)", "Ramnagar Fort (14 km)", "Chunar Fort (40 km)"],
+    status: { level: "normal", note: "No active advisories on file. Ghats get very crowded during festivals — plan ahead." },
     package: { name: "Varanasi Spiritual Weekend", days: 3, nights: 2, price: 7500, includes: ["Hotel (2 nights)", "Sunrise boat ride", "Evening Aarti viewing", "Sarnath day trip"] },
   },
   {
@@ -144,7 +304,21 @@ const destinations = [
     tagline: "Rolling tea estates and misty hill views.",
     season: "Sep–Mar",
     budgetRange: { low: 1800, high: 8000 },
+    lat: 10.0889,
+    lon: 77.0595,
     attractions: ["Tea Museum & tea garden walks", "Eravikulam National Park", "Mattupetty Dam", "Top Station viewpoint"],
+    hotels: [
+      { name: "Tea Estate Budget Homestay", tier: "budget", rating: 4.0, pricePerNight: 1200 },
+      { name: "Munnar Hill Resort", tier: "mid", rating: 4.4, pricePerNight: 3800 },
+      { name: "Munnar Luxury Tea Resort", tier: "premium", rating: 4.7, pricePerNight: 13000 },
+    ],
+    restaurants: [
+      { name: "Saravana Bhavan, Munnar", cuisine: "South Indian", avgCost: 250 },
+      { name: "Rapsy Restaurant", cuisine: "Kerala / multi-cuisine", avgCost: 300 },
+      { name: "Tea estate cafe", cuisine: "Snacks & tea", avgCost: 150 },
+    ],
+    nearby: ["Eravikulam National Park (15 km)", "Top Station (32 km)", "Mattupetty Dam (13 km)"],
+    status: { level: "normal", note: "Cool year-round; monsoon (Jun–Aug) brings heavy rain and mist." },
     package: { name: "Munnar Tea Trail", days: 4, nights: 3, price: 14000, includes: ["Resort (3 nights)", "Tea estate tour", "Eravikulam entry & jeep", "Transfers"] },
   },
 ]

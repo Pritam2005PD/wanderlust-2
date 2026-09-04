@@ -3,6 +3,33 @@
 Your original single-page design (`public/index.html`), now backed by a real
 Express server serving destination and package data as a JSON API.
 
+## Newest additions
+
+- **Expanded destination details** — the notice panel now also shows popular hotels, restaurants, nearby excursions, a live weather readout, and a travel advisory badge for every destination.
+- **Live weather** — pulled from [Open-Meteo](https://open-meteo.com/), a free service that needs no API key or signup. Called directly from the browser.
+- **Travel advisory badges** — a `status` field per destination (`server/data.js`) shown as a green/amber/red badge. This is **manually maintained data**, not a live news feed — see "Why the advisory isn't live news" below.
+- **AI Trip Planner** (new nav button) — enter where you're travelling from, your destination, group size, days, and budget style. It generates: train vs. bus options (with prices, you choose), a recommended hotel, a day-by-day itinerary, a local-cab cost note, and a running total that updates as you switch transport modes.
+- **Chatbot** (bottom-right widget) — a real conversational flow, not just keyword matching:
+  1. Mention a destination (e.g. "tell me about Goa").
+  2. If you haven't said how many days and how many people, it asks — and remembers the destination across turns, so you can just reply "4 days, 2 people" without repeating the name.
+  3. Once it has both, it gives one comprehensive answer: live weather + whether your timing fits the destination's best season, the current travel advisory, hotels sorted by price (with sample ratings), a total-cost estimate at all three budget tiers, and a short day-by-day itinerary.
+  Works instantly with no setup (rule-based, using `server/data.js` + live Open-Meteo weather). Set `ANTHROPIC_API_KEY` to upgrade the same flow to real AI-generated answers — see below.
+
+### Enabling real AI chat replies
+
+By default the chatbot uses a rule-based responder (see `server/ai.js` → `ruleBasedReply`) so it works with zero configuration. To make it use a real LLM instead:
+
+```bash
+export ANTHROPIC_API_KEY=your-key-here
+npm start
+```
+
+With the key set, `/api/chat` automatically calls the Anthropic API and falls back to the rule-based responder if the call fails for any reason.
+
+### Why the advisory isn't live news
+
+We intentionally did **not** wire the advisory badge to a live news/disaster feed. Hardcoding or auto-scraping "is X currently safe" claims risks being flat-out wrong or stale — which is worse than no claim at all for something safety-related. Instead, `status` in `server/data.js` is meant to be updated by whoever runs the site, using official sources (state tourism boards, government travel advisories) before publishing a change. If you want to automate this later, the safest approach is pulling from an official government advisory API/RSS feed (not general news search) and having a human review changes before they go live.
+
 ## What changed from the static mockup
 
 - `server/index.js` — Express app. Serves the frontend AND a JSON API:

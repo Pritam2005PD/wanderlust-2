@@ -144,6 +144,44 @@
 
     .profile svg { width: 31px; height: 31px; }
 
+    /* Hero tagline */
+    @keyframes heroFadeUp {
+      from { opacity: 0; transform: translate(-50%, 14px); }
+      to   { opacity: 1; transform: translate(-50%, 0); }
+    }
+
+    .hero-eyebrow {
+      position: absolute;
+      top: 24%;
+      left: 50%;
+      z-index: 3;
+      width: 100%;
+      color: var(--mint);
+      font: 600 13px/1 Poppins, sans-serif;
+      letter-spacing: .32em;
+      text-transform: uppercase;
+      text-align: center;
+      text-shadow: 0 2px 8px rgba(0,0,0,.5);
+      transform: translateX(-50%);
+      animation: heroFadeUp .6s ease both;
+    }
+
+    .hero-tagline {
+      position: absolute;
+      top: 28%;
+      left: 50%;
+      z-index: 3;
+      width: min(760px, 84vw);
+      color: #ffffff;
+      font: 700 clamp(32px,5.5vw,60px)/1.1 "Bebas Neue", sans-serif;
+      letter-spacing: .03em;
+      text-align: center;
+      text-transform: uppercase;
+      text-shadow: 0 4px 18px rgba(0,0,0,.55), 0 1px 0 rgba(0,0,0,.3);
+      transform: translateX(-50%);
+      animation: heroFadeUp .7s .1s ease both;
+    }
+
     /* Search */
     .search {
       position: absolute;
@@ -194,7 +232,6 @@
       background: none;
       text-shadow: 0 2px 5px rgba(0,0,0,.5);
       transform: translateX(-50%);
-      transition: opacity .3s ease;
     }
 
     .explore strong { font-size: 36px; letter-spacing: .2em; }
@@ -209,7 +246,7 @@
 
     .panel {
       position: absolute;
-      bottom: -100%;
+      bottom: -62%;
       left: 50%;
       z-index: 10;
       width: min(1200px,84vw);
@@ -418,144 +455,189 @@
     .contact-form button { align-self: flex-start; margin-top: 2px; }
     .form-status { min-height: 18px; margin: 6px 0 0; font-size: 13px; color: var(--mint); }
 
-    /* AI Planning */
-    .aiplan-page {
+    /* AI Planner */
+    .ai-page {
       position: absolute;
       inset: 0;
-      z-index: 40;
+      z-index: 45;
       display: grid;
       place-items: center;
-      padding: 24px;
-      background: rgba(20,54,50,.62);
+      overflow-y: auto;
+      padding: 40px 16px;
+      background: rgba(20,54,50,.7);
       backdrop-filter: blur(16px);
     }
-    .aiplan-page[hidden] { display: none; }
+    .ai-page[hidden] { display: none; }
 
-    .aiplan-content {
+    .ai-content {
       position: relative;
-      width: min(760px,92%);
-      max-height: 90vh;
-      padding: 30px 34px;
-      overflow-y: auto;
+      width: min(560px, 92%);
+      margin: auto;
+      padding: 34px 34px 40px;
       color: var(--white);
+      text-align: center;
       background: var(--dark);
       border: 1px solid rgba(255,255,255,.2);
       border-radius: 22px;
       box-shadow: 0 16px 50px rgba(0,0,0,.35);
     }
 
-    .aiplan-content h1 { margin: 0 0 4px; font: 34px/1 "Bebas Neue",sans-serif; }
-    .aiplan-content .intro-copy { margin-bottom: 22px; }
+    .ai-content h1 { margin: 0 0 12px; font: 38px/1 "Bebas Neue",sans-serif; }
 
-    .aiplan-close {
-      position: absolute;
-      top: 14px;
-      right: 18px;
-      color: var(--white);
-      font-size: 24px;
-      background: none;
-    }
+    .ai-form { display: flex; flex-direction: column; gap: 12px; margin-top: 20px; text-align: left; }
+    .ai-row { display: flex; gap: 12px; }
+    .ai-row .ai-field { flex: 1; }
 
-    .aiplan-form {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-    }
-    .aiplan-form .field-full { grid-column: 1 / -1; }
-    .aiplan-form label {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      font-size: 12px;
-      letter-spacing: .08em;
-      text-transform: uppercase;
+    .ai-field label {
+      display: block;
+      margin-bottom: 5px;
       color: rgba(255,255,255,.55);
+      font-size: 11px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
     }
-    .aiplan-form input,
-    .aiplan-form select {
-      padding: 11px 14px;
+
+    .ai-field select,
+    .ai-field input {
+      width: 100%;
+      padding: 10px 12px;
       color: #fff;
-      font-size: 14px;
-      text-transform: none;
-      letter-spacing: normal;
       background: rgba(255,255,255,.08);
       border: 1px solid rgba(255,255,255,.22);
-      border-radius: 12px;
+      border-radius: 10px;
     }
-    .aiplan-form button[type="submit"] {
-      grid-column: 1 / -1;
-      margin-top: 6px;
-      padding: 13px 22px;
-      color: #111;
-      font-weight: 700;
-      background: var(--mint);
-      border-radius: 999px;
-      transition: .2s;
-    }
-    .aiplan-form button[type="submit"]:hover { background: #fff; transform: translateY(-2px); }
 
-    .aiplan-results { margin-top: 26px; display: none; }
-    .aiplan-results.show { display: block; }
+    .ai-field select option { color: #111; }
 
-    .aiplan-section-label {
-      margin: 20px 0 10px;
-      color: rgba(255,255,255,.5);
-      font-size: 11px;
-      letter-spacing: .18em;
-      text-transform: uppercase;
-      text-align: left;
-    }
-    .aiplan-section-label:first-child { margin-top: 0; }
+    #ai-results { margin-top: 26px; text-align: left; }
 
-    .transport-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .transport-card {
-      padding: 13px 14px;
-      text-align: left;
-      background: rgba(255,255,255,.05);
-      border: 1px solid rgba(255,255,255,.14);
-      border-radius: 14px;
-      cursor: pointer;
-      transition: background .2s, border-color .2s;
-    }
-    .transport-card:hover { background: rgba(255,255,255,.09); }
-    .transport-card.selected { background: rgba(183,222,212,.14); border-color: var(--mint); }
-    .transport-card input { display: none; }
-    .transport-card .t-mode { font-weight: 700; font-size: 14px; }
-    .transport-card .t-meta { margin-top: 3px; color: rgba(255,255,255,.65); font-size: 12.5px; }
-    .transport-card .t-price { margin-top: 8px; color: var(--mint); font-weight: 700; font-size: 16px; }
-
-    .hotel-card {
-      padding: 13px 14px;
-      text-align: left;
-      background: rgba(255,255,255,.05);
-      border: 1px solid rgba(255,255,255,.14);
-      border-radius: 14px;
-    }
-    .hotel-card .h-name { font-weight: 700; }
-    .hotel-card .h-meta { margin-top: 3px; color: rgba(255,255,255,.65); font-size: 12.5px; line-height: 1.5; }
-    .hotel-card .h-price { margin-top: 8px; color: var(--mint); font-weight: 700; }
-
-    .itinerary-day {
+    .transport-options { display: flex; flex-direction: column; gap: 8px; }
+    .transport-option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
       padding: 12px 14px;
-      margin-bottom: 8px;
-      text-align: left;
       background: rgba(255,255,255,.05);
       border: 1px solid rgba(255,255,255,.1);
       border-radius: 12px;
+      cursor: pointer;
+      transition: border-color .2s, background .2s;
     }
-    .itinerary-day .d-label { color: var(--mint); font-weight: 700; font-size: 12.5px; letter-spacing: .06em; text-transform: uppercase; }
-    .itinerary-day .d-text { margin-top: 4px; color: rgba(255,255,255,.85); font-size: 14px; line-height: 1.5; }
+    .transport-option:hover { border-color: rgba(255,255,255,.3); }
+    .transport-option.selected { border-color: var(--mint); background: rgba(183,222,212,.1); }
+    .transport-option input { accent-color: var(--mint); }
+    .transport-option .t-info { flex: 1; }
+    .transport-option .t-name { font-weight: 700; font-size: 14px; }
+    .transport-option .t-meta { color: rgba(255,255,255,.6); font-size: 12.5px; }
+    .transport-option .t-price { font-family: monospace; color: var(--mint); font-weight: 700; }
 
-    .plan-summary {
-      margin-top: 18px;
-      padding: 16px;
-      text-align: left;
+    .ai-total {
+      margin-top: 16px;
+      padding: 14px;
+      text-align: center;
       background: rgba(183,222,212,.1);
       border: 1px solid rgba(183,222,212,.3);
-      border-radius: 14px;
+      border-radius: 12px;
     }
-    .plan-summary .s-row { display: flex; justify-content: space-between; font-size: 13.5px; color: rgba(255,255,255,.8); padding: 3px 0; }
-    .plan-summary .s-total { display: flex; justify-content: space-between; margin-top: 8px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,.18); font-weight: 700; font-size: 17px; color: var(--mint); }
+    .ai-total .amount { font: 32px/1 "Bebas Neue",sans-serif; color: var(--mint); }
+
+    .ai-route { position: relative; padding-left: 30px; margin-top: 10px; }
+    .ai-route::before {
+      content: "";
+      position: absolute;
+      left: 10px;
+      top: 6px;
+      bottom: 6px;
+      width: 2px;
+      background: repeating-linear-gradient(to bottom, var(--mint) 0, var(--mint) 5px, transparent 5px, transparent 10px);
+    }
+    .ai-stop { position: relative; margin-bottom: 16px; }
+    .ai-stop-marker {
+      position: absolute;
+      left: -30px;
+      top: 0;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--green);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .ai-stop-title { font-weight: 700; font-size: 14px; }
+    .ai-stop-detail { color: rgba(255,255,255,.7); font-size: 13px; margin-top: 2px; }
+
+    /* Chatbot */
+    .chat-toggle {
+      position: absolute;
+      bottom: 24px;
+      right: 24px;
+      z-index: 50;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: var(--mint);
+      color: #111;
+      font-size: 24px;
+      box-shadow: 0 8px 24px rgba(0,0,0,.3);
+      transition: transform .2s;
+    }
+    .chat-toggle:hover { transform: scale(1.06); }
+
+    .chat-window {
+      position: absolute;
+      bottom: 92px;
+      right: 24px;
+      z-index: 50;
+      width: min(340px, 86vw);
+      height: min(460px, 65vh);
+      display: flex;
+      flex-direction: column;
+      background: var(--dark);
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 18px;
+      box-shadow: 0 16px 40px rgba(0,0,0,.35);
+      overflow: hidden;
+    }
+    .chat-window[hidden] { display: none; }
+
+    .chat-header {
+      padding: 14px 16px;
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      background: rgba(255,255,255,.06);
+      border-bottom: 1px solid rgba(255,255,255,.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .chat-header button { color: #fff; font-size: 18px; background: none; }
+
+    .chat-messages { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+    .chat-msg { max-width: 85%; padding: 9px 12px; border-radius: 12px; font-size: 13.5px; line-height: 1.5; white-space: pre-wrap; }
+    .chat-msg.user { align-self: flex-end; background: var(--mint); color: #111; }
+    .chat-msg.bot { align-self: flex-start; background: rgba(255,255,255,.08); color: #fff; }
+
+    .chat-input-row { display: flex; gap: 8px; padding: 10px; border-top: 1px solid rgba(255,255,255,.1); }
+    .chat-input-row input {
+      flex: 1;
+      padding: 9px 12px;
+      color: #fff;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 10px;
+    }
+    .chat-input-row button {
+      padding: 9px 14px;
+      background: var(--mint);
+      color: #111;
+      font-weight: 700;
+      border-radius: 10px;
+    }
 
     /* Destination detail content inside the notice */
     .notice-budget { margin: 10px 0; font-family: "Bebas Neue", sans-serif; font-size: 22px; letter-spacing: .04em; color: var(--mint); }
@@ -592,6 +674,32 @@
       text-transform: uppercase;
       text-align: left;
     }
+
+    .advisory-badge {
+      margin: 10px 0;
+      padding: 8px 12px;
+      text-align: left;
+      font-size: 12.5px;
+      line-height: 1.5;
+      border-radius: 10px;
+      border: 1px solid;
+    }
+    .advisory-normal  { color: #b7e4c7; background: rgba(76,175,102,.12); border-color: rgba(76,175,102,.35); }
+    .advisory-caution { color: #ffe08a; background: rgba(255,193,7,.12);  border-color: rgba(255,193,7,.35); }
+    .advisory-closed  { color: #ffb3b3; background: rgba(220,53,69,.14);  border-color: rgba(220,53,69,.4); }
+
+    .weather-box {
+      padding: 10px 12px;
+      text-align: left;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 10px;
+      font-size: 13.5px;
+    }
+
+    .detail-list li { list-style: none; display: flex; flex-direction: column; margin-bottom: 8px; }
+    .detail-list .name { font-weight: 700; }
+    .detail-list .note { color: rgba(255,255,255,.65); font-size: 12.5px; }
 
     /* Card hover reveal */
     .card-info { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; padding: 16px; }
@@ -661,7 +769,7 @@
     </div>
 
     <button data-section="PACKAGE">PACKAGE</button>
-    <button data-section="AIPLAN">AI PLANNING</button>
+    <button data-section="AIPLAN">AI PLANNER</button>
     <button data-section="CONTACT">CONTACT</button>
 
     <div class="profile" aria-label="User profile">
@@ -672,6 +780,9 @@
       </svg>
     </div>
   </nav>
+
+  <div class="hero-eyebrow">Discover &middot; Personalize &middot; Plan</div>
+  <div class="hero-tagline">Ready for your next adventure?</div>
 
   <label class="search">
     <span class="plus">+</span>
@@ -701,6 +812,51 @@
     <button class="notice-close" id="notice-close" aria-label="Close">×</button>
     <h2 id="notice-title"></h2>
     <div id="notice-content"></div>
+  </section>
+
+  <section class="ai-page" id="ai-page" hidden>
+    <div class="ai-content">
+      <button class="notice-close" id="ai-close" aria-label="Close">×</button>
+      <p class="eyebrow">AI TRIP PLANNER</p>
+      <h1>Plan My Trip</h1>
+      <p class="intro-copy">
+        Tell us where you're headed, how many are travelling, and your budget —
+        we'll put together transport options, a place to stay, and a day-by-day plan.
+      </p>
+
+      <form class="ai-form" id="ai-form">
+        <div class="ai-field">
+          <label for="ai-destination">Destination</label>
+          <select id="ai-destination" required></select>
+        </div>
+        <div class="ai-field">
+          <label for="ai-origin">Travelling from</label>
+          <input type="text" id="ai-origin" placeholder="e.g. Delhi" required>
+        </div>
+        <div class="ai-row">
+          <div class="ai-field">
+            <label for="ai-people">Travellers</label>
+            <input type="number" id="ai-people" min="1" max="20" value="2" required>
+          </div>
+          <div class="ai-field">
+            <label for="ai-days">Days</label>
+            <input type="number" id="ai-days" min="1" max="15" value="4" required>
+          </div>
+        </div>
+        <div class="ai-field">
+          <label for="ai-tier">Budget style</label>
+          <select id="ai-tier">
+            <option value="budget">Budget</option>
+            <option value="mid" selected>Mid-range</option>
+            <option value="premium">Premium</option>
+          </select>
+        </div>
+        <button type="submit" class="back-home" id="ai-submit">Generate my plan</button>
+        <p class="form-status" id="ai-status"></p>
+      </form>
+
+      <div id="ai-results"></div>
+    </div>
   </section>
 
   <section class="contact-page" id="contact-page" hidden>
@@ -735,46 +891,20 @@
     </div>
   </section>
 
-  <section class="aiplan-page" id="aiplan-page" hidden>
-    <div class="aiplan-content">
-      <button class="aiplan-close" id="aiplan-close" aria-label="Close">×</button>
-      <p class="eyebrow">AI BASED PLANNING</p>
-      <h1>Plan My Trip</h1>
-      <p class="intro-copy">Tell us your trip details and we'll put together travel, hotel and a day-by-day itinerary for you.</p>
-
-      <form class="aiplan-form" id="aiplan-form">
-        <label>From
-          <input type="text" name="origin" id="ai-origin" placeholder="e.g. Siliguri" required>
-        </label>
-        <label>Going to
-          <input type="text" name="destination" id="ai-destination" list="ai-destination-list" placeholder="e.g. Darjeeling" required>
-          <datalist id="ai-destination-list"></datalist>
-        </label>
-
-        <label>Departure date
-          <input type="date" name="startDate" id="ai-start-date" required>
-        </label>
-        <label>Number of days
-          <input type="number" name="days" id="ai-days" min="1" max="30" value="3" required>
-        </label>
-
-        <label>Travellers
-          <input type="number" name="persons" id="ai-persons" min="1" max="20" value="2" required>
-        </label>
-        <label>Budget
-          <select name="budget" id="ai-budget">
-            <option value="budget">Budget (pocket-friendly)</option>
-            <option value="standard" selected>Standard (balanced)</option>
-            <option value="premium">Premium (comfort-first)</option>
-          </select>
-        </label>
-
-        <button type="submit">Generate My Plan</button>
-      </form>
-
-      <div class="aiplan-results" id="aiplan-results"></div>
+  <button class="chat-toggle" id="chat-toggle" aria-label="Open chat">💬</button>
+  <div class="chat-window" id="chat-window" hidden>
+    <div class="chat-header">
+      <span>Wanderlust Assistant</span>
+      <button id="chat-close" aria-label="Close chat">×</button>
     </div>
-  </section>
+    <div class="chat-messages" id="chat-messages">
+      <div class="chat-msg bot">Hi! Tell me a destination, how many days, and how many people — I'll give you weather suitability, hotel options by price, a budget recommendation, and a day-by-day plan.</div>
+    </div>
+    <div class="chat-input-row">
+      <input type="text" id="chat-input" placeholder="Ask me anything...">
+      <button id="chat-send">Send</button>
+    </div>
+  </div>
 
 </main>
 
@@ -837,20 +967,64 @@
     }
   }
 
+  const WEATHER_CODES = {
+    0: "Clear sky", 1: "Mainly clear", 2: "Partly cloudy", 3: "Overcast",
+    45: "Fog", 48: "Depositing rime fog",
+    51: "Light drizzle", 53: "Moderate drizzle", 55: "Dense drizzle",
+    61: "Slight rain", 63: "Moderate rain", 65: "Heavy rain",
+    71: "Slight snow", 73: "Moderate snow", 75: "Heavy snow",
+    80: "Rain showers", 81: "Moderate showers", 82: "Violent showers",
+    95: "Thunderstorm", 96: "Thunderstorm w/ hail", 99: "Severe thunderstorm",
+  };
+
+  async function loadWeather(lat, lon) {
+    const box = document.getElementById("weather-box");
+    if (!box) return;
+    try {
+      const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code,wind_speed_10m`);
+      if (!res.ok) throw new Error("Weather service unavailable");
+      const data = await res.json();
+      const temp = data.current.temperature_2m;
+      const code = data.current.weather_code;
+      const wind = data.current.wind_speed_10m;
+      box.textContent = `${WEATHER_CODES[code] || "—"} · ${temp}°C · wind ${wind} km/h`;
+    } catch (err) {
+      box.textContent = "Live weather unavailable right now — try again shortly.";
+    }
+  }
+
   async function openDestination(id) {
     try {
       const res = await fetch(`/api/destinations/${id}`);
       if (!res.ok) throw new Error("Not found");
       const d = await res.json();
-      const attractionsHtml = d.attractions.map(a => `<li>${a.name} — ${a.distanceKm} km</li>`).join("");
+      const attractionsHtml = d.attractions.map(a => `<li>${a}</li>`).join("");
+      const hotelsHtml = d.hotels.map(h =>
+        `<li><span class="name">${h.name}</span><span class="note">${h.tier} tier</span></li>`
+      ).join("");
+      const restaurantsHtml = d.restaurants.map(r =>
+        `<li><span class="name">${r.name}</span><span class="note">${r.cuisine} · ~₹${r.avgCost}/meal</span></li>`
+      ).join("");
+      const nearbyHtml = d.nearby.map(n => `<li>${n}</li>`).join("");
       const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent(d.mapQuery || d.name + ", India")}&output=embed`;
+      const advisoryClass = `advisory-${d.status.level}`;
+
       showNotice(
         d.name,
         `<p>${d.tagline}</p>
+         <div class="advisory-badge ${advisoryClass}">${d.status.level.toUpperCase()} — ${d.status.note}</div>
          <div class="notice-budget">₹${d.budgetRange.low}–₹${d.budgetRange.high} / day (est.)</div>
          <p><strong>Best season:</strong> ${d.season}</p>
+         <div class="notice-section-label">Current weather (live)</div>
+         <p id="weather-box" class="weather-box">Loading current weather…</p>
          <div class="notice-section-label">Top attractions</div>
          <ul>${attractionsHtml}</ul>
+         <div class="notice-section-label">Popular hotels</div>
+         <ul class="detail-list">${hotelsHtml}</ul>
+         <div class="notice-section-label">Restaurants</div>
+         <ul class="detail-list">${restaurantsHtml}</ul>
+         <div class="notice-section-label">Nearby places</div>
+         <ul>${nearbyHtml}</ul>
          <div class="notice-section-label">Sample package</div>
          <div class="package-row">
            <div class="pname">${d.package.name}</div>
@@ -860,17 +1034,14 @@
          <div class="notice-section-label">On the map</div>
          <iframe class="notice-map" src="${mapSrc}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>`
       );
+
+      loadWeather(d.lat, d.lon);
     } catch (err) {
       showNotice("Error", `<p>Couldn't load this destination (${err.message}).</p>`);
     }
   }
 
-  loadDestinations().then(populateDestinationDatalist);
-
-  function populateDestinationDatalist() {
-    const list = $("#ai-destination-list");
-    if (list) list.innerHTML = destinationList.map(d => `<option value="${d.name}">`).join("");
-  }
+  loadDestinations();
 
   /* Search — filters the destination grid and opens it */
   const searchInput = $("#search-input");
@@ -941,6 +1112,7 @@
   function openContact() {
     setOpen(false);
     closeNotice();
+    $("#ai-page").hidden = true;
     contactPage.hidden = false;
   }
 
@@ -949,6 +1121,182 @@
     $$(".nav .active").forEach(btn => btn.classList.remove("active"));
     $('[data-section="HOME"]').classList.add("active");
   };
+
+  /* AI Planner */
+  const aiPage = $("#ai-page");
+  const aiForm = $("#ai-form");
+  const aiStatus = $("#ai-status");
+  const aiResults = $("#ai-results");
+  let currentPlan = null;
+  let selectedMode = "train";
+
+  function populateAIDestinationSelect() {
+    const select = $("#ai-destination");
+    if (!select || !destinationList.length) return;
+    select.innerHTML = destinationList.map(d => `<option value="${d.id}">${d.name}</option>`).join("");
+  }
+
+  async function openAIPlanner() {
+    setOpen(false);
+    closeNotice();
+    contactPage.hidden = true;
+    aiPage.hidden = false;
+    if (destinationList.length) {
+      populateAIDestinationSelect();
+    } else {
+      const res = await fetch("/api/destinations");
+      destinationList = await res.json();
+      populateAIDestinationSelect();
+    }
+  }
+
+  $("#ai-close").onclick = () => { aiPage.hidden = true; };
+
+  aiForm.onsubmit = async (e) => {
+    e.preventDefault();
+    const destinationId = $("#ai-destination").value;
+    const origin = $("#ai-origin").value.trim();
+    const people = $("#ai-people").value;
+    const days = $("#ai-days").value;
+    const tier = $("#ai-tier").value;
+
+    aiStatus.textContent = "Generating your plan...";
+    aiResults.innerHTML = "";
+
+    try {
+      const res = await fetch("/api/ai-plan", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ destinationId, origin, people, days, tier }),
+      });
+      if (!res.ok) throw new Error("Could not generate a plan");
+      currentPlan = await res.json();
+      selectedMode = "train";
+      aiStatus.textContent = "";
+      renderAIResults();
+    } catch (err) {
+      aiStatus.textContent = `Something went wrong (${err.message}). Please try again.`;
+    }
+  };
+
+  function renderAIResults() {
+    if (!currentPlan) return;
+    const p = currentPlan;
+
+    const modeCard = (mode, label) => {
+      const out = p.transport[mode];
+      const ret = p.returnTransport[mode];
+      const isSelected = selectedMode === mode;
+      return `
+        <label class="transport-option ${isSelected ? "selected" : ""}">
+          <input type="radio" name="transport-mode" value="${mode}" ${isSelected ? "checked" : ""}>
+          <div class="t-info">
+            <div class="t-name">${label}</div>
+            <div class="t-meta">${out.name} (~${out.durationHours}h) · Return: ${ret.name} (~${ret.durationHours}h)</div>
+          </div>
+          <div class="t-price">₹${(out.pricePerPerson + ret.pricePerPerson) * p.people}</div>
+        </label>`;
+    };
+
+    const itineraryHtml = p.itinerary.map(stop => `
+      <div class="ai-stop">
+        <div class="ai-stop-marker">${stop.day}</div>
+        <div class="ai-stop-title">Day ${stop.day}: ${stop.title}</div>
+        <div class="ai-stop-detail">${stop.detail}</div>
+      </div>
+    `).join("");
+
+    aiResults.innerHTML = `
+      <div class="notice-section-label">Choose your transport (round trip, ${p.people} traveller${p.people > 1 ? "s" : ""})</div>
+      <div class="transport-options">
+        ${modeCard("train", "Train")}
+        ${modeCard("bus", "Bus")}
+      </div>
+
+      <div class="notice-section-label">Recommended stay</div>
+      <div class="package-row">
+        <div class="pname">${p.hotel.name}</div>
+        <div class="pmeta">${p.hotel.tier} tier · ${p.nights} night${p.nights > 1 ? "s" : ""}</div>
+        <div class="pprice">₹${p.hotel.pricePerNight}/night</div>
+      </div>
+
+      <div class="notice-section-label">Local transport</div>
+      <p style="font-size:13px;color:rgba(255,255,255,.75);text-align:left;">${p.cabNote}</p>
+
+      <div class="notice-section-label">Day-by-day itinerary</div>
+      <div class="ai-route">${itineraryHtml}</div>
+
+      <div class="ai-total">
+        <div>Estimated total trip cost</div>
+        <div class="amount" id="ai-total-amount">₹0</div>
+        <div style="font-size:12px;color:rgba(255,255,255,.6);">Transport + hotel + local cab estimate — actual prices may vary.</div>
+      </div>
+    `;
+
+    $$('input[name="transport-mode"]').forEach(input => {
+      input.onchange = (e) => {
+        selectedMode = e.target.value;
+        renderAIResults();
+      };
+    });
+
+    updateAITotal();
+  }
+
+  function updateAITotal() {
+    if (!currentPlan) return;
+    const p = currentPlan;
+    const out = p.transport[selectedMode];
+    const ret = p.returnTransport[selectedMode];
+    const transportTotal = (out.pricePerPerson + ret.pricePerPerson) * p.people;
+    const hotelTotal = p.hotel.pricePerNight * p.nights;
+    const cabTotal = p.cabEstimatePerDay * p.days;
+    const total = transportTotal + hotelTotal + cabTotal;
+    const el = $("#ai-total-amount");
+    if (el) el.textContent = `₹${total.toLocaleString("en-IN")}`;
+  }
+
+  /* Chatbot */
+  const chatToggle = $("#chat-toggle");
+  const chatWindow = $("#chat-window");
+  const chatMessages = $("#chat-messages");
+  const chatInput = $("#chat-input");
+  let chatDestinationId = null; // remembers which place we're discussing across turns
+
+  chatToggle.onclick = () => { chatWindow.hidden = !chatWindow.hidden; };
+  $("#chat-close").onclick = () => { chatWindow.hidden = true; };
+
+  function addChatMessage(text, sender) {
+    const div = document.createElement("div");
+    div.className = `chat-msg ${sender}`;
+    div.textContent = text;
+    chatMessages.appendChild(div);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+    return div;
+  }
+
+  async function sendChatMessage() {
+    const message = chatInput.value.trim();
+    if (!message) return;
+    addChatMessage(message, "user");
+    chatInput.value = "";
+    const thinkingEl = addChatMessage("Thinking...", "bot");
+    try {
+      const res = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message, destinationId: chatDestinationId }),
+      });
+      const data = await res.json();
+      thinkingEl.textContent = data.reply || "Sorry, I couldn't get a response.";
+      if (data.destinationId !== undefined) chatDestinationId = data.destinationId;
+    } catch (err) {
+      thinkingEl.textContent = "Sorry, something went wrong. Please try again.";
+    }
+  }
+
+  $("#chat-send").onclick = sendChatMessage;
+  chatInput.addEventListener("keydown", e => { if (e.key === "Enter") sendChatMessage(); });
 
   /* Navigation */
   $$(".nav > button, .booking-wrap > button").forEach(button => {
@@ -959,8 +1307,8 @@
       const section = button.dataset.section;
 
       if (section === "PACKAGE") showPackages();
+      if (section === "AIPLAN") openAIPlanner();
       if (section === "CONTACT") openContact();
-      if (section === "AIPLAN") openAIPlan();
     };
   });
 
@@ -1001,173 +1349,6 @@
     } catch (err) {
       contactStatus.textContent = "Something went wrong. Please email us directly.";
     }
-  };
-
-  /* AI Planning */
-  const aiplanPage = $("#aiplan-page");
-  const aiplanForm = $("#aiplan-form");
-  const aiplanResults = $("#aiplan-results");
-
-  const today = new Date().toISOString().split("T")[0];
-  $("#ai-start-date").min = today;
-  $("#ai-start-date").value = today;
-
-  function openAIPlan() {
-    setOpen(false);
-    closeNotice();
-    aiplanPage.hidden = false;
-  }
-  function closeAIPlan() {
-    aiplanPage.hidden = true;
-  }
-  $("#aiplan-close").onclick = closeAIPlan;
-
-  // Per-person / per-night indicative pricing by budget tier
-  const BUDGET_TIERS = {
-    budget:   { label: "Budget",   trainFare: 450,  busFare: 320,  hotelPerNight: 1200, foodPerDay: 350 },
-    standard: { label: "Standard", trainFare: 900,  busFare: 650,  hotelPerNight: 2800, foodPerDay: 600 },
-    premium:  { label: "Premium",  trainFare: 1800, busFare: 1300, hotelPerNight: 6000, foodPerDay: 1000 },
-  };
-
-  const GENERIC_SPOTS = [
-    "the city centre and main market",
-    "a popular local viewpoint",
-    "a nearby heritage site",
-    "the lakeside/riverside promenade",
-    "a well-known local food street",
-    "a nearby nature or park area",
-  ];
-
-  function findDestination(query) {
-    if (!query) return null;
-    const q = query.trim().toLowerCase();
-    return (
-      destinationList.find(d => d.name.toLowerCase() === q) ||
-      destinationList.find(d => d.name.toLowerCase().includes(q) || d.region.toLowerCase().includes(q)) ||
-      null
-    );
-  }
-
-  function buildItinerary(destName, spots, days, origin) {
-    const list = spots && spots.length ? spots : GENERIC_SPOTS;
-    const plan = [];
-    for (let i = 1; i <= days; i++) {
-      if (days === 1) {
-        plan.push(`Arrive in ${destName} from ${origin}, check in, visit ${list[0]}, and head back the same day.`);
-      } else if (i === 1) {
-        plan.push(`Arrive in ${destName} from ${origin}, check in to your hotel, and spend the evening around ${list[0]}.`);
-      } else if (i === days) {
-        const spot = list[(i - 1) % list.length];
-        plan.push(`Visit ${spot}, wrap up shopping, check out, and begin your return journey to ${origin}.`);
-      } else {
-        const spot = list[(i - 1) % list.length];
-        plan.push(`Full day exploring ${spot}.`);
-      }
-    }
-    return plan;
-  }
-
-  function renderPlanResults(ctx) {
-    const {
-      destName, tierInfo, persons, days, nights, rooms,
-      origin, returnDateLabel, itinerary, trainTotal, busTotal, hotelTotal, foodTotal,
-    } = ctx;
-
-    aiplanResults.innerHTML = `
-      <div class="aiplan-section-label">Travel — choose your mode</div>
-      <div class="transport-options">
-        <label class="transport-card selected" data-mode="train">
-          <input type="radio" name="transportMode" value="train" checked>
-          <div class="t-mode">🚆 Train</div>
-          <div class="t-meta">${persons} traveller(s) · round trip, ${origin} ⇄ ${destName}</div>
-          <div class="t-price">₹${trainTotal.toLocaleString("en-IN")}</div>
-        </label>
-        <label class="transport-card" data-mode="bus">
-          <input type="radio" name="transportMode" value="bus">
-          <div class="t-mode">🚌 Bus</div>
-          <div class="t-meta">${persons} traveller(s) · round trip, ${origin} ⇄ ${destName}</div>
-          <div class="t-price">₹${busTotal.toLocaleString("en-IN")}</div>
-        </label>
-      </div>
-
-      <div class="aiplan-section-label">Stay</div>
-      <div class="hotel-card">
-        <div class="h-name">${tierInfo.label} stay near ${destName}</div>
-        <div class="h-meta">${rooms} room(s) · ${nights} night(s) — local cab/taxi for sightseeing is arranged directly through the hotel.</div>
-        <div class="h-price">₹${hotelTotal.toLocaleString("en-IN")}</div>
-      </div>
-
-      <div class="aiplan-section-label">Day-by-day itinerary</div>
-      ${itinerary.map((text, idx) => `
-        <div class="itinerary-day">
-          <div class="d-label">Day ${idx + 1}</div>
-          <div class="d-text">${text}</div>
-        </div>`).join("")}
-
-      <div class="aiplan-section-label">Return</div>
-      <div class="hotel-card">
-        <div class="h-meta">Return leg from ${destName} to ${origin} on <strong>${returnDateLabel}</strong> — already included in the transport total above (train or bus, whichever you pick).</div>
-      </div>
-
-      <div class="plan-summary">
-        <div class="s-row"><span>Travel (round trip, ${persons} pax)</span><span id="sum-transport">₹${trainTotal.toLocaleString("en-IN")}</span></div>
-        <div class="s-row"><span>Hotel (${rooms} room × ${nights} night)</span><span>₹${hotelTotal.toLocaleString("en-IN")}</span></div>
-        <div class="s-row"><span>Food &amp; local expenses (est.)</span><span>₹${foodTotal.toLocaleString("en-IN")}</span></div>
-        <div class="s-total"><span>Estimated total</span><span id="sum-total">₹${(trainTotal + hotelTotal + foodTotal).toLocaleString("en-IN")}</span></div>
-      </div>
-    `;
-    aiplanResults.classList.add("show");
-
-    const cards = aiplanResults.querySelectorAll(".transport-card");
-    cards.forEach(card => {
-      card.onclick = () => {
-        cards.forEach(c => c.classList.remove("selected"));
-        card.classList.add("selected");
-        card.querySelector("input").checked = true;
-        const transportTotal = card.dataset.mode === "train" ? trainTotal : busTotal;
-        $("#sum-transport").textContent = `₹${transportTotal.toLocaleString("en-IN")}`;
-        $("#sum-total").textContent = `₹${(transportTotal + hotelTotal + foodTotal).toLocaleString("en-IN")}`;
-      };
-    });
-  }
-
-  aiplanForm.onsubmit = (e) => {
-    e.preventDefault();
-
-    const origin = $("#ai-origin").value.trim() || "your city";
-    const destQuery = $("#ai-destination").value.trim();
-    const persons = Math.max(1, parseInt($("#ai-persons").value, 10) || 1);
-    const days = Math.max(1, parseInt($("#ai-days").value, 10) || 1);
-    const tier = $("#ai-budget").value;
-    const startDateVal = $("#ai-start-date").value;
-
-    const tierInfo = BUDGET_TIERS[tier] || BUDGET_TIERS.standard;
-    const matched = findDestination(destQuery);
-    const destName = matched ? matched.name : (destQuery || "your destination");
-    const spots = matched ? matched.attractions : null;
-
-    const rooms = Math.ceil(persons / 2);
-    const nights = Math.max(days - 1, 1);
-
-    const trainTotal = tierInfo.trainFare * persons * 2;
-    const busTotal = tierInfo.busFare * persons * 2;
-    const hotelTotal = tierInfo.hotelPerNight * rooms * nights;
-    const foodTotal = tierInfo.foodPerDay * persons * days;
-
-    let returnDateLabel = "—";
-    if (startDateVal) {
-      const start = new Date(startDateVal);
-      const ret = new Date(start);
-      ret.setDate(ret.getDate() + days);
-      returnDateLabel = ret.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
-    }
-
-    const itinerary = buildItinerary(destName, spots, days, origin);
-
-    renderPlanResults({
-      destName, tierInfo, persons, days, nights, rooms, origin,
-      returnDateLabel, itinerary, trainTotal, busTotal, hotelTotal, foodTotal,
-    });
   };
 
   /* Booking links */
